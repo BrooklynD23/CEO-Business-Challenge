@@ -39,7 +39,7 @@ D = D.dropna(subset=["ffs_c", "mc_c"]).reset_index(drop=True)
 E_i = D.elig_2026_09_imputed.values.astype(float)
 cnames = D.cname.values
 county_idx = {c: np.where(cnames == c)[0] for c in np.unique(cnames)}
-S_SHARE = 0.10          # share of managed-care members who move, applied uniformly across counties for this exercise (IEHP's stated ~10%)
+S_SHARE = GUIDE_MID_SHARE  # share of managed-care members who move (guide middle, IEHP 119,600 = ~9.05%), applied uniformly across counties
 def demand_baseline():
     d = np.zeros(len(D))
     for c, ix in county_idx.items():
@@ -269,7 +269,7 @@ summ = dict(n=n, top_decile_n=top10, pca_explained_variance=float(pca.explained_
             raw_ratio_rank_vs_composite_spearman=float(raw_vs), raw_vs_composite_top_decile_overlap=len(top_raw & top_eq) / top10,
             tier_counts=tiers.to_dict(), sweep_mean_corr_with_equal=float(np.mean(sw_corr)), ranks_with_median_rank_range_gt_50=int(((out.rank_sweep_p95 - out.rank_sweep_p5) > 50).sum()),
             exposure_vs_intensity_spearman=float(stats.spearmanr(out.exposure_weighted_rank_equal, out.rank_equal).statistic),
-            baseline_demand="existing FFS + 10% of managed-care members, uniform share within county (IEHP-consistent), Dirichlet perturbation around eligible-proportional shares")
+            baseline_demand=f"existing FFS + {S_SHARE:.2%} of managed-care members (guide middle, IEHP 119,600), uniform share within county, Dirichlet perturbation around eligible-proportional shares")
 write_json(PROC / "ranking_summary.json", summ)
 update_checks("ranking", summ)
 pd.set_option("display.width", 220)

@@ -1,0 +1,968 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>IEHP FFS Access Dashboard</title>
+<!-- Built by scripts/analysis/s09_dashboard.py from pipeline outputs. Do not edit by hand. -->
+<script>/* d3 v7.9.0, embedded by s09_dashboard.py */
+__D3__
+</script>
+<style>
+:root {
+  --color-fg: #1d2430; --color-fg-muted: #5d6675; --color-bg: #f5f6f8; --color-panel: #ffffff; --color-border-line: #dde1e7;
+  --color-ok: #1f7a4d; --color-warn: #9a5b00; --color-bad: #b42318;
+  --s1: #2563eb; --s2: #d97706; --s3: #0f9d8a; --s4: #9333ea; --s5: #db2777; --s6: #65a30d; --s7: #0891b2; --s8: #78716c;
+  --cds-chart-muted: #b3bac6; --cds-chart-status-critical: #c2410c; --cds-chart-grid: #eceef2; --cds-chart-axis: #c3c8d0; --cds-chart-reference: #8a93a1;
+  --cds-surface-popover: #ffffff; --cds-border: #dde1e7; --cds-shadow-popover: 0 6px 20px rgba(20, 28, 40, .14); --cds-text-secondary: #5d6675;
+  --font-anthropic-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --font-anthropic-serif: "Iowan Old Style", "Palatino Linotype", Georgia, "Times New Roman", serif;
+  --cds-font-size-caption: .78rem; --cds-font-size-body: .92rem; --cds-font-size-heading: 1rem; --cds-font-size-title: 1.9rem; --cds-font-weight-medium: 600;
+  --cds-gap-xs: 4px; --cds-gap-sm: 8px; --cds-gap-md: 14px; --cds-gap-lg: 22px; --cds-gap-xl: 32px;
+  --cds-pad-xs: 4px; --cds-pad-sm: 8px; --cds-pad-md: 12px; --cds-pad-lg: 18px; --cds-pad-xl: 28px;
+  --cds-radius: 6px; --cds-dur-slow: 300ms; color-scheme: light;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --color-fg: #e6e9ef; --color-fg-muted: #9aa3b2; --color-bg: #111419; --color-panel: #191d24; --color-border-line: #2b313c;
+    --color-ok: #5cc48f; --color-warn: #e0a64a; --color-bad: #f07b6e;
+    --s1: #6b9bff; --s2: #f0a43a; --s3: #3fc7b2; --s4: #b57cf2; --s5: #f06aa8; --s6: #93c94a; --s7: #3cc0de; --s8: #a8a29e;
+    --cds-chart-muted: #4b5361; --cds-chart-status-critical: #f0835a; --cds-chart-grid: #232831; --cds-chart-axis: #3a414d; --cds-chart-reference: #7a8394;
+    --cds-surface-popover: #20252e; --cds-border: #343b47; --cds-shadow-popover: 0 6px 20px rgba(0, 0, 0, .5); --cds-text-secondary: #9aa3b2; color-scheme: dark;
+  }
+}
+html, body { margin: 0; background: var(--color-bg); color: var(--color-fg); font-family: var(--font-anthropic-sans); }
+#dash-root { max-width: 1280px; margin: 0 auto; padding-block: 28px 48px; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); box-sizing: border-box; }
+[hidden] { display: none !important; }
+.dash-skeleton { background: var(--color-border-line); border-radius: var(--cds-radius); opacity: .45; }
+@media (prefers-reduced-motion: no-preference) { .dash-skeleton { animation: ie-pulse 1.2s ease-in-out infinite alternate; } }
+@keyframes ie-pulse { from { opacity: .25; } to { opacity: .5; } }
+</style>
+<style>
+.ie { display: flex; flex-direction: column; gap: var(--cds-gap-lg); font-family: var(--font-anthropic-sans); color: var(--color-fg); }
+.ie-head { display: flex; flex-direction: column; gap: var(--cds-gap-sm); }
+.ie-title { font-family: var(--font-anthropic-serif); font-weight: 400; font-size: var(--cds-font-size-title); margin: 0; text-wrap: balance; }
+.ie-take { margin: 0; max-width: 75ch; font-size: var(--cds-font-size-body); line-height: 1.5; color: var(--color-fg); }
+.ie .ie-take b, .ie .ie-tile-v b { font-weight: 600; }
+.ie-meta { margin: 0; font-size: var(--cds-font-size-caption); color: var(--color-fg-muted); }
+.ie-tabs { display: flex; flex-wrap: wrap; gap: var(--cds-gap-xs); border-bottom: 1px solid var(--color-border-line); padding-bottom: var(--cds-pad-xs); }
+.ie-tab, .ie-seg button { font: inherit; font-size: var(--cds-font-size-caption); color: var(--color-fg-muted); background: transparent; border: 1px solid transparent; border-radius: var(--cds-radius); padding: var(--cds-pad-xs) var(--cds-pad-sm); cursor: pointer; }
+.ie-tab[aria-selected="true"] { color: var(--color-fg); background: var(--color-panel); border-color: var(--color-border-line); }
+.ie-tab:hover, .ie-seg button:hover { color: var(--color-fg); }
+.ie-tab:focus-visible, .ie-seg button:focus-visible { outline: 2px solid var(--color-fg); outline-offset: 1px; }
+.ie-seg { display: inline-flex; flex-wrap: wrap; gap: 2px; padding: 2px; border: 1px solid var(--color-border-line); border-radius: var(--cds-radius); }
+.ie-seg button[aria-pressed="true"] { background: var(--color-panel); color: var(--color-fg); border-color: var(--color-border-line); }
+.ie-page { display: flex; flex-direction: column; gap: var(--cds-gap-lg); }
+.ie-lede { margin: 0; max-width: 75ch; line-height: 1.5; }
+.ie-tiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 11rem), 1fr)); gap: var(--cds-gap-md); }
+.ie-tile { background: var(--color-panel); border: 1px solid var(--color-border-line); border-radius: var(--cds-radius); padding: var(--cds-pad-md) var(--cds-pad-lg); display: flex; flex-direction: column; gap: var(--cds-gap-xs); min-width: 0; }
+.ie-tile-l { font-size: var(--cds-font-size-caption); color: var(--color-fg-muted); }
+.ie-tile-v { font-family: var(--font-anthropic-serif); font-weight: 400; font-size: var(--cds-font-size-title); font-variant-numeric: tabular-nums; line-height: 1.1; }
+.ie-tile-v.bad { color: var(--color-bad); }
+.ie-tile-s { font-size: var(--cds-font-size-caption); color: var(--color-fg-muted); font-variant-numeric: tabular-nums; }
+.ie-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 24rem), 1fr)); gap: var(--cds-gap-md); }
+.ie-card { background: var(--color-panel); border: 1px solid var(--color-border-line); border-radius: var(--cds-radius); padding: var(--cds-pad-lg); display: flex; flex-direction: column; gap: var(--cds-gap-sm); min-width: 0; }
+.ie-card.wide { grid-column: 1 / -1; }
+.ie-card h3 { margin: 0; font-size: var(--cds-font-size-heading); font-weight: var(--cds-font-weight-medium); text-wrap: balance; }
+.ie-note { margin: 0; font-size: var(--cds-font-size-caption); color: var(--color-fg-muted); line-height: 1.45; max-width: 90ch; }
+.ie-src { margin: 0; font-size: var(--cds-font-size-caption); color: var(--color-fg-muted); }
+.ie-row { display: flex; flex-wrap: wrap; gap: var(--cds-gap-sm); align-items: center; justify-content: space-between; }
+.ie-chart { position: relative; width: 100%; }
+.ie-chart.dash-skeleton { min-height: 220px; }
+.ie-chart.map.dash-skeleton { min-height: 300px; }
+.ie-chart.tall.dash-skeleton { min-height: 320px; }
+.ie-chart svg { display: block; overflow: visible; }
+.ie-scroll { max-height: 26rem; overflow: auto; }
+.ie-tick { font-size: var(--cds-font-size-caption); fill: var(--color-fg-muted); font-family: var(--font-anthropic-sans); }
+.ie-lbl { font-size: var(--cds-font-size-caption); fill: var(--color-fg); font-family: var(--font-anthropic-sans); font-variant-numeric: tabular-nums; }
+.ie-tip { position: absolute; z-index: 5; pointer-events: none; background: var(--cds-surface-popover); border: 1px solid var(--cds-border); border-radius: var(--cds-radius); box-shadow: var(--cds-shadow-popover); padding: var(--cds-pad-xs) var(--cds-pad-sm); font-size: var(--cds-font-size-caption); min-width: 9rem; max-width: 18rem; }
+.ie-tip[hidden] { display: none; }
+.ie-tip-h { color: var(--cds-text-secondary); margin-bottom: 2px; }
+.ie-tip-r { display: flex; gap: var(--cds-gap-sm); align-items: center; justify-content: space-between; font-variant-numeric: tabular-nums; }
+.ie-tip-r span:first-child { display: inline-flex; gap: 6px; align-items: center; }
+.ie-sw { display: inline-block; width: 8px; height: 8px; border-radius: 2px; }
+.ie-fail { display: flex; align-items: center; justify-content: center; gap: 8px; min-height: inherit; height: 100%; color: var(--color-fg-muted); font-size: var(--cds-font-size-caption); }
+.ie-fail::before { content: ""; width: .375rem; height: .375rem; border-radius: 50%; background: var(--color-bad); }
+.ie-table-wrap { overflow-x: auto; }
+.ie-table { width: 100%; border-collapse: collapse; font-size: var(--cds-font-size-caption); font-variant-numeric: tabular-nums; }
+.ie-table th, .ie-table td { text-align: right; padding: 6px 8px; border-bottom: 1px solid var(--color-border-line); white-space: nowrap; }
+.ie-table th:first-child, .ie-table td:first-child { text-align: left; }
+.ie-table th { color: var(--color-fg-muted); font-weight: 500; position: sticky; top: 0; background: var(--color-panel); }
+.ie-table td.txt { text-align: left; white-space: normal; }
+.ie-pill { display: inline-block; padding: 1px 8px; border-radius: 999px; font-size: var(--cds-font-size-caption); border: 1px solid var(--color-border-line); }
+.ie-pill.t1 { color: var(--color-bad); border-color: currentColor; }
+.ie-pill.t2 { color: var(--color-warn); border-color: currentColor; }
+.ie-pill.t3 { color: var(--color-fg-muted); }
+[data-dash-source-state=empty] { color: transparent; }
+[data-dash-source-state=refreshing] { opacity: .5; transition: opacity var(--cds-dur-slow); }
+</style>
+</head>
+<body>
+<div id="dash-root">
+<script id="dash-data" type="application/json">__DASH_DATA__</script>
+<script>
+// Minimal stand-in for the dashboard runtime: static embedded data, filters, drawings, links.
+window.dash = (() => {
+  const raw = JSON.parse(document.getElementById('dash-data').textContent);
+  const calcs = {}, draws = {}, onDataFns = [];
+  let params = {}, queued = false;
+  const data = (id) => {
+    if (id in raw) return { status: 'ok', data: raw[id] };
+    const c = calcs[id];
+    if (c) { if (!('v' in c)) c.v = c.fn(...c.inputs.map((i) => data(i).data)); return { status: 'ok', data: c.v }; }
+    return { status: 'missing', data: [] };
+  };
+  const runDraw = (name) => document.querySelectorAll(`[data-draw="${name}"]`).forEach((el) => {
+    if (el.closest('[hidden]')) return;
+    try { draws[name](el); } catch (e) { console.error('drawing failed:', name, e); }
+  });
+  const redraw = () => { queued = false; onDataFns.forEach((f) => f()); Object.keys(draws).forEach(runDraw); };
+  const schedule = () => { if (!queued) { queued = true; requestAnimationFrame(redraw); } };
+  let lastW = 0, t = null;
+  new ResizeObserver(([e]) => {
+    const w = Math.round(e.contentRect.width);
+    if (w !== lastW) { lastW = w; clearTimeout(t); t = setTimeout(schedule, 120); }
+  }).observe(document.getElementById('dash-root'));
+  const cs = getComputedStyle(document.documentElement);
+  return {
+    data, colors: [1, 2, 3, 4, 5, 6, 7, 8].map((i) => `var(--s${i})`),
+    draw(name, fn) { draws[name] = fn; schedule(); },
+    onData(fn) { onDataFns.push(fn); fn(); },
+    calc(id, o) { calcs[id] = { inputs: o.inputs, fn: o.fn }; },
+    loader() {},
+    params: () => ({ ...params }),
+    setParams(p) { params = { ...params, ...p }; schedule(); },
+    resetParams() { params = {}; schedule(); },
+    setLink(id) { history.replaceState(null, '', '#' + id); schedule(); },
+    refresh() {},
+  };
+})();
+</script>
+
+
+<div class="ie">
+  <header class="ie-head" id="top">
+    <h1 class="ie-title" id="title">IEHP FFS Access Dashboard</h1>
+    <p class="ie-take" id="takeaway">On January 1, 2027 about <b data-draw="v" data-source="scenarios" data-field="movers" data-where="scenario_id=guide_mid" data-fmt="int" data-fetchpriority="high">—</b> IEHP members (the student guide's middle case) move to Medi-Cal fee-for-service. That makes the two-county FFS population <b data-draw="v" data-source="scenarios" data-field="ffs_multiple" data-where="scenario_id=guide_mid" data-fmt="x">—</b> its current size. IEHP loses about <b data-draw="v" data-source="finance_scenarios" data-field="revenue_lost" data-where="case=Middle" data-fmt="usdB">—</b> of revenue a year, but its net loss is about <b data-draw="v" data-source="finance_scenarios" data-field="net_effect" data-where="case=Middle" data-fmt="usdM">—</b>, mostly fixed costs left behind. The thinnest FFS supply is in the desert and mountain ZCTAs.</p>
+    <p class="ie-meta">Pipeline rerun 2026-11-03 with the Student Guide scenarios updated Nov 1; IEHP Governing Board figures kept for comparison. FFS supply counts are enrolled provider records, not appointments. ZCTA figures cover all Medi-Cal eligibles, not only people who move.</p>
+    <nav class="ie-tabs" role="tablist" aria-label="Dashboard pages">
+      <button class="ie-tab" role="tab" data-tab="summary" aria-selected="true">Summary</button>
+      <button class="ie-tab" role="tab" data-tab="scenarios" aria-selected="false">Scenarios and load</button>
+      <button class="ie-tab" role="tab" data-tab="access" aria-selected="false">Access gaps</button>
+      <button class="ie-tab" role="tab" data-tab="supply" aria-selected="false">Provider supply</button>
+      <button class="ie-tab" role="tab" data-tab="finance" aria-selected="false">IEHP finance</button>
+      <button class="ie-tab" role="tab" data-tab="robust" aria-selected="false">Robustness</button>
+    </nav>
+  </header>
+
+  <section class="ie-page" id="summary" role="tabpanel">
+    <div class="ie-tiles">
+      <div class="ie-tile" id="tile-movers">
+        <span class="ie-tile-l">IEHP members moving to FFS (guide middle)</span>
+        <span class="ie-tile-v" data-draw="v" data-source="scenarios" data-field="movers" data-where="scenario_id=guide_mid" data-fmt="int">—</span>
+        <span class="ie-tile-s">Range <span data-draw="v" data-source="scenarios" data-field="movers" data-where="scenario_id=guide_low" data-fmt="int">—</span> to <span data-draw="v" data-source="scenarios" data-field="movers" data-where="scenario_id=guide_high" data-fmt="int">—</span></span>
+      </div>
+      <div class="ie-tile" id="tile-multiple">
+        <span class="ie-tile-l">Two-county FFS population after the move</span>
+        <span class="ie-tile-v" data-draw="v" data-source="scenarios" data-field="ffs_multiple" data-where="scenario_id=guide_mid" data-fmt="x">—</span>
+        <span class="ie-tile-s">on <span data-draw="v" data-source="scenarios" data-field="existing_ffs" data-where="scenario_id=guide_mid" data-fmt="int">—</span> existing FFS members (Sept 2026, preliminary)</span>
+      </div>
+      <div class="ie-tile" id="tile-load">
+        <span class="ie-tile-l">Extra patients per accepting primary-care record</span>
+        <span class="ie-tile-v"><span data-draw="v" data-source="scenarios" data-field="extra_per_accepting_pc_65" data-where="scenario_id=guide_mid" data-fmt="n0">—</span>–<span data-draw="v" data-source="scenarios" data-field="extra_per_accepting_pc_40" data-where="scenario_id=guide_mid" data-fmt="n0">—</span></span>
+        <span class="ie-tile-s">guide middle, 65% to 40% of records accepting; <span data-draw="v" data-source="scenarios" data-field="extra_per_accepting_pc_40_dormant" data-where="scenario_id=guide_mid" data-fmt="n0">—</span> with a third dormant</span>
+      </div>
+      <div class="ie-tile" id="tile-net">
+        <span class="ie-tile-l">IEHP net annual effect (guide middle)</span>
+        <span class="ie-tile-v bad" data-draw="v" data-source="finance_scenarios" data-field="net_effect" data-where="case=Middle" data-fmt="usdM">—</span>
+        <span class="ie-tile-s">on <span data-draw="v" data-source="finance_scenarios" data-field="revenue_lost" data-where="case=Middle" data-fmt="usdB">—</span> revenue lost</span>
+      </div>
+      <div class="ie-tile" id="tile-tier1">
+        <span class="ie-tile-l">Tier 1 shortfall ZCTAs</span>
+        <span class="ie-tile-v" data-draw="v" data-source="tier_summary" data-field="zctas" data-where="tier=1" data-fmt="int">—</span>
+        <span class="ie-tile-s"><span data-draw="v" data-source="tier_summary" data-field="eligibles" data-where="tier=1-2" data-fmt="int">—</span> eligibles live in Tier 1–2 ZCTAs</span>
+      </div>
+    </div>
+    <div class="ie-grid">
+      <div class="ie-card" id="card-movers">
+        <h3>Movers by scenario, with other plans' members added</h3>
+        <p class="ie-note">Dark bar: IEHP members who move. Light bar: Molina, Kaiser and other plans' members if they move at half to double IEHP's rate; the tick marks the same rate.</p>
+        <div class="dash-skeleton ie-chart" id="ch-movers" data-draw="movers" data-source="scenarios"></div>
+        <p class="ie-src">Source: s04_scenarios.py on DHCS Medi-Cal eligibles by plan (Sept 2026), IEHP fact sheet (Oct 2026), Student Guide (Nov 1).</p>
+      </div>
+      <div class="ie-card" id="card-mix-summary">
+        <h3>IEHP's net result depends on who leaves</h3>
+        <p class="ie-note">Net annual effect, middle case. Healthier leavers take profitable members; sicker leavers take more cost than revenue. Same revenue in each case.</p>
+        <div class="dash-skeleton ie-chart" id="ch-mix" data-draw="mix" data-source="finance_mix"></div>
+        <p class="ie-src">Source: Student Guide Financial Impacts Modeling spreadsheet (updated Nov 1), Segment &amp; Cost Scenarios, Step 6, default inputs.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="ie-page" id="scenarios" role="tabpanel" hidden>
+    <p class="ie-lede">The Nov 1 guide scenarios sit inside IEHP's own Governing Board range. Load per provider is small on paper; acceptance, dormancy and place decide whether it holds.</p>
+    <div class="ie-card wide" id="card-scen-table">
+      <h3>Scenario set</h3>
+      <p class="ie-note">County split follows IEHP membership (a uniform assumption, county level only). FFS multiple = (existing FFS + movers) / existing FFS. The lag-adjusted base uses the June–August 2026 mean because recent months are revised upward.</p>
+      <div class="ie-table-wrap">
+        <table class="ie-table" data-source="scenarios" data-row-key="scenario_id">
+          <thead><tr><th data-field="scenario">Scenario</th><th data-field="set">Set</th><th data-field="movers">Movers</th><th data-field="share_of_iehp_medical">Share of IEHP Medi-Cal</th><th data-field="riverside">Riverside</th><th data-field="san_bernardino">San Bernardino</th><th data-field="ffs_multiple">FFS multiple</th><th data-field="ffs_multiple_lag_adj">Lag-adjusted</th></tr></thead>
+          <tbody data-draw="scen-table"></tbody>
+        </table>
+      </div>
+      <p class="ie-src">Source: outputs/tables/s04_scenarios_movers.csv, s04_ffs_growth_iehp_only.csv.</p>
+    </div>
+    <div class="ie-grid">
+      <div class="ie-card wide" id="card-extra">
+        <h3>Extra patients per accepting primary-care record</h3>
+        <p class="ie-note">Each line runs from 65% to 40% of records accepting new FFS patients. Thick: all records active. Thin, to the right: a third of records dormant. Colors are supply definitions: broad (a), deduplicated (b, the main one) and address-capped (e).</p>
+        <div class="dash-skeleton ie-chart tall" id="ch-extra" data-draw="extra" data-source="extra_patients"></div>
+        <p class="ie-src">Source: s04_extra_patients_per_ffs_provider.csv. Acceptance range from audit studies, dormancy from DHCS's statewide figure; neither is measured in the Inland Empire.</p>
+      </div>
+      <div class="ie-card wide" id="card-ffs">
+        <h3>Existing FFS members, Riverside and San Bernardino</h3>
+        <p class="ie-note">Hollow points are preliminary months. They are revised upward as claims mature, so the latest months understate the base.</p>
+        <div class="dash-skeleton ie-chart" id="ch-ffs" data-draw="ffs" data-source="ffs_series"></div>
+        <p class="ie-src">Source: DHCS Medi-Cal eligibles by delivery system (source B), s04_existing_ffs_series_two_counties.csv.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="ie-page" id="access" role="tabpanel" hidden>
+    <p class="ie-lede">The ranking measures general FFS supply against all Medi-Cal eligibles. It does not show where the people who move live. Quote tiers, not single ranks.</p>
+    <div class="ie-card wide" id="card-map">
+      <div class="ie-row">
+        <h3>FFS supply by ZCTA</h3>
+        <div class="ie-seg" data-param="mapvar" data-default="catchment" role="group" aria-label="Map measure">
+          <button type="button" data-value="catchment" aria-pressed="true">Primary-care catchment</button>
+          <button type="button" data-value="raw" aria-pressed="false">Raw ZIP ratio</button>
+          <button type="button" data-value="tier" aria-pressed="false">Shortfall tier</button>
+        </div>
+      </div>
+      <p class="ie-note">Catchment: primary-care records reachable within a distance that grows with rurality, per 1,000 eligibles (two-step floating catchment, straight-line distance). Raw ratio: records inside the ZIP per 1,000 eligibles, empirical-Bayes smoothed. Darker means less supply. Grey: not ranked (under 500 eligibles, suppressed, or no polygon).</p>
+      <div class="dash-skeleton ie-chart map" id="ch-map" data-draw="map" data-source="zcta"></div>
+      <p class="ie-src">Source: s03_access.py and s06_ranking.py on DHCS FFS provider listing (source E, 2026-10-26), Medi-Cal eligibles by ZIP (source A, Sept 2026), Census ZCTA polygons.</p>
+    </div>
+    <div class="ie-grid">
+      <div class="ie-card wide" id="card-tiers">
+        <h3>Shortfall tiers</h3>
+        <p class="ie-note">Tier 1: top decile in at least 80% of weight and demand draws; Tier 2: 50–79%; Tier 3: 20–49%. The rank range is the 5th to 95th percentile over 2,000 weight draws.</p>
+        <div class="ie-table-wrap ie-scroll">
+          <table class="ie-table" data-source="zcta" data-row-key="zcta">
+            <thead><tr><th data-field="zcta">ZCTA</th><th data-field="county">County</th><th data-field="elig_2026_09">Eligibles</th><th data-field="rank_equal">Rank</th><th data-field="rank_sweep_p5">Rank p5</th><th data-field="rank_sweep_p95">Rank p95</th><th data-field="raw_ratio_rank_EB_pcp">Raw-ratio rank</th><th data-field="tier">Tier</th></tr></thead>
+            <tbody data-draw="tiers"></tbody>
+          </table>
+        </div>
+        <p class="ie-src">Source: outputs/tables/s06_gap_ranking_zcta.csv.</p>
+      </div>
+      <div class="ie-card" id="card-rawcat">
+        <h3>The raw ZIP ratio and the catchment disagree</h3>
+        <p class="ie-note">Each dot is a ranked ZCTA, sized by eligibles. Hospital campuses make the raw ratio look high; desert ZCTAs with no records inside still reach some supply nearby. Log scales; ZCTAs with zero on either measure are left out.</p>
+        <div class="dash-skeleton ie-chart tall" id="ch-rawcat" data-draw="rawcat" data-source="zcta"></div>
+        <p class="ie-src">Source: outputs/tables/s03_access_measures_by_zcta.csv (definition b).</p>
+      </div>
+      <div class="ie-card wide" id="card-neigh">
+        <h3>Inland Empire supply relative to neighbouring counties</h3>
+        <p class="ie-note">Eligibles-weighted accessible supply within 30 km, Inland Empire divided by the neighbouring counties; 1.0 is parity. Specialists show the steepest gap.</p>
+        <div class="dash-skeleton ie-chart" id="ch-neigh" data-draw="neigh" data-source="neighbours"></div>
+        <p class="ie-src">Source: outputs/tables/s05_ie_vs_neighbour_catchment_by_category.csv.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="ie-page" id="supply" role="tabpanel" hidden>
+    <p class="ie-lede">"Enrolled in FFS" covers nearly every physician, so the count says little about who will see a new FFS patient.</p>
+    <div class="ie-grid">
+      <div class="ie-card wide" id="card-defs">
+        <div class="ie-row">
+          <h3>Supply depends on the definition</h3>
+          <div class="ie-seg" data-param="supgroup" data-default="pcp" role="group" aria-label="Provider group">
+            <button type="button" data-value="pcp" aria-pressed="true">Primary care</button>
+            <button type="button" data-value="mh" aria-pressed="false">Mental health</button>
+            <button type="button" data-value="specialist_all" aria-pressed="false">Specialists</button>
+            <button type="button" data-value="dental (source F)" aria-pressed="false">Dental</button>
+          </div>
+        </div>
+        <p class="ie-note">Inland Empire records under each definition, split by county. a: every record; b: one per NPI and ZIP; c: strict specialty match; d: billable at the site; e: capped at large shared addresses. Blue: Riverside; orange: San Bernardino.</p>
+        <div class="dash-skeleton ie-chart" id="ch-defs" data-draw="defs" data-source="supply_definitions"></div>
+        <p class="ie-src">Source: outputs/tables/s02_supply_counts_by_definition.csv (source E; dental from source F).</p>
+      </div>
+      <div class="ie-card" id="card-chcf">
+        <h3>FFS-enrolled physicians match the all-payer workforce</h3>
+        <p class="ie-note">Per 100,000 Inland Empire residents: unique NPIs in the FFS listing (blue) against CHCF's all-payer count (grey, 2024). Labels show FFS as a share of CHCF.</p>
+        <div class="dash-skeleton ie-chart" id="ch-chcf" data-draw="chcf" data-source="chcf_check"></div>
+        <p class="ie-src">Source: s02_sanity_check_vs_chcf_all_payer.csv; CHCF Inland Empire market report.</p>
+      </div>
+      <div class="ie-card" id="card-lorenz">
+        <h3>Records are far more concentrated than eligibles</h3>
+        <p class="ie-note">Cumulative share across IE-assigned ZCTAs, sorted from least to most. The further a curve sags below the diagonal, the more concentrated it is.</p>
+        <div class="dash-skeleton ie-chart tall" id="ch-lorenz" data-draw="lorenz" data-source="lorenz"></div>
+        <p class="ie-src">Source: supply_by_zcta.parquet and s03 eligibles (Sept 2026).</p>
+      </div>
+      <div class="ie-card wide" id="card-flag">
+        <h3>Self-reported "accepting new Medicaid patients" flag</h3>
+        <p class="ie-note">Share of Inland Empire rows that carry the flag, by provider type (types with 200 or more rows). It appears only on billing rows, so it cannot stand in for acceptance.</p>
+        <div class="dash-skeleton ie-chart" id="ch-flag" data-draw="flag" data-source="medicaid_flag"></div>
+        <p class="ie-src">Source: outputs/tables/s04_medicaid_flag_coverage_by_type.csv.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="ie-page" id="finance" role="tabpanel" hidden>
+    <p class="ie-lede">Lost revenue is not lost profit. Most of the revenue was paying for these members' care. The hit is the fixed cost left to spread over fewer members, and it swings with the health of the group that leaves.</p>
+    <div class="ie-tiles">
+      <div class="ie-tile" id="tile-rev">
+        <span class="ie-tile-l">Revenue lost per year (middle)</span>
+        <span class="ie-tile-v" data-draw="v" data-source="finance_scenarios" data-field="revenue_lost" data-where="case=Middle" data-fmt="usdB">—</span>
+        <span class="ie-tile-s"><span data-draw="v" data-source="finance_scenarios" data-field="revenue_pmpm" data-where="case=Middle" data-fmt="usd">—</span> per member per month</span>
+      </div>
+      <div class="ie-tile" id="tile-med">
+        <span class="ie-tile-l">Medical bills IEHP no longer pays</span>
+        <span class="ie-tile-v" data-draw="v" data-source="finance_scenarios" data-field="medical_no_longer_paid" data-where="case=Middle" data-fmt="usdB">—</span>
+      </div>
+      <div class="ie-tile" id="tile-fixed">
+        <span class="ie-tile-l">Fixed costs left behind</span>
+        <span class="ie-tile-v bad" data-draw="v" data-source="finance_scenarios" data-field="stranded_fixed_cost" data-where="case=Middle" data-fmt="usdM">—</span>
+        <span class="ie-tile-s">staff, IT and finance spread over fewer members</span>
+      </div>
+      <div class="ie-tile" id="tile-net2">
+        <span class="ie-tile-l">Net annual effect on IEHP</span>
+        <span class="ie-tile-v bad" data-draw="v" data-source="finance_scenarios" data-field="net_effect" data-where="case=Middle" data-fmt="usdM">—</span>
+        <span class="ie-tile-s">low <span data-draw="v" data-source="finance_scenarios" data-field="net_effect" data-where="case=Low" data-fmt="usdM">—</span>, high <span data-draw="v" data-source="finance_scenarios" data-field="net_effect" data-where="case=High" data-fmt="usdM">—</span></span>
+      </div>
+    </div>
+    <div class="ie-grid">
+      <div class="ie-card wide" id="card-where">
+        <h3>Where the lost revenue goes</h3>
+        <p class="ie-note">Each bar is a year of lost revenue. Grey: medical costs that leave with the members. Blue: variable operating costs saved. Red: what IEHP actually loses.</p>
+        <div class="dash-skeleton ie-chart" id="ch-where" data-draw="where" data-source="finance_scenarios"></div>
+        <p class="ie-src">Source: Financial Impacts Modeling spreadsheet (updated Nov 1), Segment &amp; Cost Scenarios, Step 5, default inputs; UIS capitation rates from DHCS CY2026 Two-Plan rates.</p>
+      </div>
+      <div class="ie-card wide" id="card-fin-table">
+        <h3>Scenario detail</h3>
+        <div class="ie-table-wrap">
+          <table class="ie-table" data-source="finance_scenarios" data-row-key="case">
+            <thead><tr><th data-field="case">Case</th><th data-field="movers">Movers</th><th data-field="revenue_lost">Revenue lost</th><th data-field="medical_no_longer_paid">Medical no longer paid</th><th data-field="variable_ops_saved">Variable ops saved</th><th data-field="stranded_fixed_cost">Fixed cost left</th><th data-field="margin_given_up">Margin given up</th><th data-field="net_effect">Net effect</th><th data-field="state_net_year1">State, year 1</th></tr></thead>
+            <tbody data-draw="fin-table"></tbody>
+          </table>
+        </div>
+        <p class="ie-src">Source: same spreadsheet. The State column is the State's saving before its own FFS admin cost.</p>
+      </div>
+      <div class="ie-card" id="card-seg">
+        <h3>Who is in the group, and what the State pays</h3>
+        <p class="ie-note">Assumed mix of the movers (Riverside and San Bernardino full-scope expansion programs, July 2026) and the monthly UIS capitation for each group.</p>
+        <div class="ie-table-wrap">
+          <table class="ie-table" data-source="finance_segments" data-row-key="segment">
+            <thead><tr><th data-field="segment">Segment</th><th data-field="share">Share</th><th data-field="monthly_payment">Monthly payment</th></tr></thead>
+            <tbody data-draw="seg-table"></tbody>
+          </table>
+        </div>
+        <p class="ie-src">Source: spreadsheet Step 2 and Step 3; DHCS CY2026 rates, SB 75 and Adult Expansion enrollment.</p>
+      </div>
+      <div class="ie-card" id="card-mix2">
+        <h3>Net effect by health mix</h3>
+        <p class="ie-note">Middle case. The State's year-1 result mirrors IEHP's: whatever IEHP gains from a sicker group, the State takes on.</p>
+        <div class="dash-skeleton ie-chart" id="ch-mix2" data-draw="mix" data-source="finance_mix"></div>
+        <p class="ie-src">Source: spreadsheet Step 6.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="ie-page" id="robust" role="tabpanel" hidden>
+    <p class="ie-lede">The ranking holds up under random, status-blind changes to demand and to the weights. It moves more with the supply definition. Correlations are associations across ZCTAs, not causes.</p>
+    <div class="ie-grid">
+      <div class="ie-card" id="card-ranks">
+        <h3>Rank ranges for the 25 highest-ranked ZCTAs</h3>
+        <p class="ie-note">Dot: rank with equal weights. Line: 5th to 95th percentile over 2,000 random weightings. Red: Tier 1, amber: Tier 2.</p>
+        <div class="dash-skeleton ie-chart tall" id="ch-ranks" data-draw="ranks" data-source="zcta"></div>
+        <p class="ie-src">Source: s06_ranking.py.</p>
+      </div>
+      <div class="ie-card" id="card-demand">
+        <h3>Ranking under uneven demand</h3>
+        <p class="ie-note">Movers spread unevenly across ZCTAs at random (Dirichlet draws), from nearly uniform on the left to very uneven on the right. Lines show agreement with the baseline ranking.</p>
+        <div class="dash-skeleton ie-chart tall" id="ch-demand" data-draw="demand" data-source="stability_demand"></div>
+        <p class="ie-src">Source: outputs/tables/s06_demand_perturbation_stability.csv.</p>
+      </div>
+      <div class="ie-card wide" id="card-corr">
+        <div class="ie-row">
+          <h3>Correlation tests</h3>
+          <div class="ie-seg" data-param="corrfam" data-default="requested" role="group" aria-label="Test family">
+            <button type="button" data-value="requested" aria-pressed="true">Requested</button>
+            <button type="button" data-value="own" aria-pressed="false">Added by the analysis</button>
+          </div>
+        </div>
+        <p class="ie-note">Spearman rho with 95% bootstrap interval across ZCTAs. Filled dots stay significant after Benjamini-Hochberg adjustment over all tests.</p>
+        <div class="dash-skeleton ie-chart ie-scroll" id="ch-corr" data-draw="corr" data-source="correlations"></div>
+        <p class="ie-src">Source: outputs/tables/s05_correlation_tests.csv.</p>
+      </div>
+    </div>
+  </section>
+</div>
+
+<script>
+window.IE = (() => {
+  const F = {
+    int: (v) => d3.format(',')(Math.round(v)),
+    x: (v) => d3.format('.2f')(v) + '×',
+    pct0: (v) => d3.format('.0%')(v),
+    pct1: (v) => d3.format('.1%')(v),
+    n0: (v) => d3.format(',.0f')(v),
+    n1: (v) => d3.format(',.1f')(v),
+    n2: (v) => d3.format('.2f')(v),
+    usd: (v) => '$' + d3.format(',.0f')(v),
+    usdB: (v) => '$' + d3.format('.2f')(v / 1e9) + 'B',
+    usdM: (v) => (v < 0 ? '−' : '') + '$' + d3.format(',.0f')(Math.abs(v) / 1e6) + 'M',
+    usdMs: (v) => (v < 0 ? '−' : '+') + '$' + d3.format(',.0f')(Math.abs(v) / 1e6) + 'M',
+  };
+  const BAD = ['error', 'connect', 'declined', 'missing'];
+  const where = (s) => (s || '').split('&').filter(Boolean).map((p) => p.split('=').map(decodeURIComponent));
+  const failNode = () => { const d = document.createElement('div'); d.className = 'ie-fail'; d.textContent = 'Failed to load'; return d; };
+  // Prepare a drawing element: returns the data arrays when every source is ok, else shows the right state.
+  const frame = (el, ids) => {
+    const ds = ids.map((id) => dash.data(id));
+    if (ds.every((d) => d.status === 'ok')) { el.classList.remove('dash-skeleton'); el.replaceChildren(); return ds.map((d) => d.data); }
+    el.replaceChildren();
+    if (ds.some((d) => BAD.includes(d.status))) { el.classList.remove('dash-skeleton'); el.appendChild(failNode()); }
+    else el.classList.add('dash-skeleton');
+    return null;
+  };
+  // Resolve a theme token to an rgb() string that d3 can interpolate.
+  const css = (name) => {
+    const s = document.createElement('span'); s.style.color = `var(${name})`; s.style.display = 'none';
+    (document.getElementById('dash-root') || document.body).appendChild(s);
+    const v = getComputedStyle(s).color; s.remove(); return v;
+  };
+  const styleAxis = (g) => {
+    g.attr('font-size', null).attr('font-family', null);
+    g.selectAll('text').attr('class', 'ie-tick');
+    g.selectAll('.domain').style('stroke', 'var(--cds-chart-axis)');
+    g.selectAll('.tick line').style('stroke', 'var(--cds-chart-grid)');
+    return g;
+  };
+  const textW = (svg, strs, cls = 'ie-tick') => {
+    const g = svg.append('g'); let m = 0;
+    for (const s of strs) m = Math.max(m, g.append('text').attr('class', cls).text(s).node().getComputedTextLength());
+    g.remove(); return m;
+  };
+  const fit = (svg, s, max, cls = 'ie-tick') => {
+    if (textW(svg, [s], cls) <= max) return s;
+    let t = s;
+    while (t.length > 4 && textW(svg, [t + '…'], cls) > max) t = t.slice(0, -1);
+    return t + '…';
+  };
+  const tip = (el) => {
+    const t = document.createElement('div'); t.className = 'ie-tip'; t.hidden = true; el.appendChild(t);
+    return {
+      show(ev, title, lines) {
+        t.replaceChildren();
+        const h = document.createElement('div'); h.className = 'ie-tip-h'; h.textContent = title; t.appendChild(h);
+        for (const [k, v, c] of lines) {
+          const r = document.createElement('div'); r.className = 'ie-tip-r';
+          const a = document.createElement('span');
+          if (c) { const s = document.createElement('i'); s.className = 'ie-sw'; s.style.background = c; a.appendChild(s); }
+          a.appendChild(document.createTextNode(k));
+          const b = document.createElement('b'); b.textContent = v; r.append(a, b); t.appendChild(r);
+        }
+        t.hidden = false;
+        const box = el.getBoundingClientRect(); const w = t.offsetWidth, hh = t.offsetHeight;
+        let x = ev.clientX - box.left + 12, y = ev.clientY - box.top + 12;
+        if (x + w > box.width) x = Math.max(0, ev.clientX - box.left - w - 12);
+        if (y + hh > el.scrollHeight) y = Math.max(0, ev.clientY - box.top - hh - 12);
+        t.style.left = x + 'px'; t.style.top = (y + el.scrollTop) + 'px';
+      },
+      hide() { t.hidden = true; },
+    };
+  };
+  const svgFor = (el, H) => {
+    const W = el.clientWidth;
+    const svg = d3.select(el).append('svg').attr('width', '100%').attr('viewBox', `0 0 ${W} ${H}`).attr('role', 'img');
+    return { svg, W };
+  };
+  // Horizontal bars. o: rows, label(r), parts(r) -> [{x0, x1, color, thin, opacity}], dots(r) -> [{x, color, hollow}], end(r), domain, ref, tip(r) -> [title, lines], fmtAxis, rowH
+  const hbars = (el, o) => {
+    if (!el.clientWidth) return;
+    const rowH = o.rowH || 28, top = 6, bottom = 26;
+    const H = top + bottom + rowH * o.rows.length;
+    const { svg, W } = svgFor(el, H);
+    const labels = o.rows.map((r) => fit(svg, o.label(r), W * 0.4));
+    const lw = textW(svg, labels) + 10;
+    const ew = o.end ? Math.min(W * 0.3, textW(svg, o.rows.map(o.end), 'ie-lbl') + 10) : 10;
+    const x = d3.scaleLinear(o.domain, [lw, W - ew]);
+    const y = d3.scaleBand(o.rows.map((_, i) => i), [top, H - bottom]).padding(0.25);
+    const ticks = x.ticks(Math.max(3, Math.floor((W - lw - ew) / 90)));
+    svg.append('g').selectAll('line').data(ticks).join('line').attr('x1', x).attr('x2', x).attr('y1', top).attr('y2', H - bottom).style('stroke', 'var(--cds-chart-grid)');
+    styleAxis(svg.append('g').attr('transform', `translate(0,${H - bottom})`).call(d3.axisBottom(x).tickValues(ticks).tickFormat(o.fmtAxis || d3.format(',')).tickSizeOuter(0)));
+    if (o.ref != null) svg.append('line').attr('x1', x(o.ref)).attr('x2', x(o.ref)).attr('y1', top - 4).attr('y2', H - bottom).style('stroke', 'var(--cds-chart-reference)').attr('stroke-dasharray', '4 3');
+    svg.append('g').selectAll('text').data(labels).join('text').attr('class', 'ie-tick').attr('x', lw - 8).attr('y', (_, i) => y(i) + y.bandwidth() / 2).attr('dy', '0.32em').attr('text-anchor', 'end').text((d) => d);
+    const g = svg.append('g');
+    o.rows.forEach((r, i) => {
+      const yy = y(i), bh = y.bandwidth();
+      for (const p of o.parts(r)) {
+        const a = x(Math.min(p.x0, p.x1)), b = x(Math.max(p.x0, p.x1));
+        const h = p.thin ? 2 : (p.half ? bh / 2 : bh);
+        const off = p.thin ? bh / 2 - 1 : (p.half === 2 ? bh / 2 : 0);
+        g.append('rect').attr('x', a).attr('y', yy + off).attr('width', Math.max(0.5, b - a)).attr('height', h).attr('rx', p.thin ? 0 : 2).style('fill', p.color).style('fill-opacity', p.opacity ?? 1);
+      }
+      for (const d of (o.dots ? o.dots(r) : [])) {
+        g.append('circle').attr('cx', x(d.x)).attr('cy', yy + bh / 2).attr('r', d.r || 4.5).style('fill', d.hollow ? 'var(--color-panel)' : d.color).style('stroke', d.color).style('stroke-width', 1.5);
+      }
+      if (o.end) {
+        const xe = d3.max(o.parts(r).map((p) => Math.max(p.x0, p.x1)).concat((o.dots ? o.dots(r) : []).map((d) => d.x)));
+        g.append('text').attr('class', 'ie-lbl').attr('x', x(xe) + 6).attr('y', yy + bh / 2).attr('dy', '0.32em').text(o.end(r));
+      }
+    });
+    if (o.tip) {
+      const tt = tip(el);
+      svg.append('g').selectAll('rect').data(o.rows).join('rect').attr('x', 0).attr('width', W).attr('y', (_, i) => y(i) - y.step() * y.paddingInner() / 2).attr('height', y.step()).style('fill', 'transparent')
+        .on('mousemove', (ev, r) => { const [t, ls] = o.tip(r); tt.show(ev, t, ls); }).on('mouseleave', () => tt.hide());
+    }
+  };
+  // XY chart. o: series [{name, color, pts:[{x,y,r,hollow,d}], line, dash}], xType 'lin'|'log'|'time', yType, xDomain, yDomain, xFmt, yFmt, xLabel, yLabel, diag, endLabels, tip(pt, series)
+  const xy = (el, o) => {
+    if (!el.clientWidth) return;
+    const W0 = el.clientWidth, H = Math.round(Math.min(360, Math.max(240, W0 * 0.55)));
+    const { svg, W } = svgFor(el, H);
+    const sc = (t) => (t === 'log' ? d3.scaleLog() : t === 'time' ? d3.scaleUtc() : d3.scaleLinear());
+    const yTmp = sc(o.yType).domain(o.yDomain);
+    const yTicks = yTmp.ticks(5).filter((v, i, a) => o.yType !== 'log' || a.length <= 6 || [1, 2, 5].includes(+String(v)[0]));
+    const yFmt = o.yFmt || d3.format(',');
+    const lw = textW(svg, yTicks.map(yFmt)) + 12 + (o.yLabel ? 16 : 0);
+    const endW = o.endLabels ? textW(svg, o.series.map((s) => s.name), 'ie-lbl') + 14 : 12;
+    const top = 10, bottom = 30 + (o.xLabel ? 16 : 0);
+    const x = sc(o.xType).domain(o.xDomain).range([lw, W - endW]);
+    const y = sc(o.yType).domain(o.yDomain).range([H - bottom, top]);
+    svg.append('g').selectAll('line').data(yTicks).join('line').attr('x1', lw).attr('x2', W - endW).attr('y1', y).attr('y2', y).style('stroke', 'var(--cds-chart-grid)');
+    styleAxis(svg.append('g').attr('transform', `translate(${lw},0)`).call(d3.axisLeft(y).tickValues(yTicks).tickFormat(yFmt).tickSize(0).tickPadding(6))).select('.domain').remove();
+    const xTicks = x.ticks(Math.max(2, Math.floor((W - lw - endW) / 90)));
+    styleAxis(svg.append('g').attr('transform', `translate(0,${H - bottom})`).call(d3.axisBottom(x).tickValues(xTicks).tickFormat(o.xFmt || d3.format(',')).tickSizeOuter(0)));
+    if (o.xLabel) svg.append('text').attr('class', 'ie-tick').attr('x', (lw + W - endW) / 2).attr('y', H - 4).attr('text-anchor', 'middle').text(o.xLabel);
+    if (o.yLabel) svg.append('text').attr('class', 'ie-tick').attr('transform', `translate(10,${(top + H - bottom) / 2}) rotate(-90)`).attr('text-anchor', 'middle').text(o.yLabel);
+    if (o.diag) svg.append('line').attr('x1', x(o.xDomain[0])).attr('y1', y(o.yDomain[0])).attr('x2', x(o.xDomain[1])).attr('y2', y(o.yDomain[1])).style('stroke', 'var(--cds-chart-reference)').attr('stroke-dasharray', '4 3');
+    const all = [];
+    for (const s of o.series) {
+      if (s.line) svg.append('path').datum(s.pts).attr('d', d3.line().x((p) => x(p.x)).y((p) => y(p.y))).style('fill', 'none').style('stroke', s.color).style('stroke-width', 2).attr('stroke-linecap', 'round').attr('stroke-linejoin', 'round').attr('stroke-dasharray', s.dash || null);
+      for (const p of s.pts) {
+        if (p.r === 0) { all.push([x(p.x), y(p.y), p, s]); continue; }
+        svg.append('circle').attr('cx', x(p.x)).attr('cy', y(p.y)).attr('r', p.r || 3).style('fill', p.hollow ? 'var(--color-panel)' : s.color).style('fill-opacity', s.line || p.hollow ? 1 : 0.75).style('stroke', p.stroke || s.color).style('stroke-width', 1.2);
+        all.push([x(p.x), y(p.y), p, s]);
+      }
+      if (o.endLabels && s.pts.length) {
+        const last = s.pts[s.pts.length - 1];
+        s._ly = y(last.y);
+      }
+    }
+    if (o.endLabels) {
+      const ls = o.series.filter((s) => s._ly != null).sort((a, b) => a._ly - b._ly);
+      for (let i = 1; i < ls.length; i++) if (ls[i]._ly - ls[i - 1]._ly < 14) ls[i]._ly = ls[i - 1]._ly + 14;
+      for (const s of ls) svg.append('text').attr('class', 'ie-lbl').attr('x', W - endW + 6).attr('y', s._ly).attr('dy', '0.32em').style('fill', s.color).text(s.name);
+    }
+    if (o.tip && all.length) {
+      const tt = tip(el); const del = d3.Delaunay.from(all, (d) => d[0], (d) => d[1]);
+      const hl = svg.append('circle').attr('r', 6).style('fill', 'none').style('stroke-width', 2).attr('visibility', 'hidden');
+      svg.append('rect').attr('x', lw).attr('y', top).attr('width', W - endW - lw).attr('height', H - bottom - top).style('fill', 'transparent')
+        .on('mousemove', (ev) => {
+          const [mx, my] = d3.pointer(ev); const d = all[del.find(mx, my)];
+          hl.attr('cx', d[0]).attr('cy', d[1]).style('stroke', d[3].color).attr('visibility', 'visible');
+          const [t, ls] = o.tip(d[2], d[3]); tt.show(ev, t, ls);
+        })
+        .on('mouseleave', () => { tt.hide(); hl.attr('visibility', 'hidden'); });
+    }
+    return { svg, x, y };
+  };
+  return { F, where, frame, css, styleAxis, textW, fit, tip, svgFor, hbars, xy };
+})();
+</script>
+
+<script>
+// Values in sentences and tiles, one drawing for every marked number.
+dash.draw('v', (el) => {
+  const d = dash.data(el.dataset.source);
+  if (d.status !== 'ok') { el.textContent = '—'; return; }
+  const w = IE.where(el.dataset.where);
+  const row = d.data.find((r) => w.every(([k, v]) => String(r[k]) === v));
+  const val = row ? row[el.dataset.field] : null;
+  el.textContent = val == null ? '—' : (IE.F[el.dataset.fmt] || String)(val);
+});
+
+dash.calc('tier_summary', {
+  title: 'Shortfall tiers summary',
+  description: 'Number of ZCTAs and Medi-Cal eligibles (Sept 2026) in each shortfall tier, and in tiers 1-2 and 1-3 together.',
+  inputs: ['zcta'],
+  fn: (zcta) => {
+    const pick = (tiers) => zcta.filter((r) => tiers.includes(r.tier));
+    const row = (name, tiers) => ({ tier: name, zctas: pick(tiers).length, eligibles: pick(tiers).reduce((s, r) => s + (r.elig_2026_09 || 0), 0) });
+    return [row('1', [1]), row('2', [2]), row('3', [3]), row('1-2', [1, 2]), row('1-3', [1, 2, 3])];
+  },
+});
+
+// Tabs
+(() => {
+  const tabs = document.querySelectorAll('.ie-tab');
+  const show = (id) => {
+    let found = false;
+    document.querySelectorAll('.ie-page').forEach((s) => { const on = s.id === id; s.hidden = !on; found = found || on; });
+    if (!found) return false;
+    tabs.forEach((t) => t.setAttribute('aria-selected', String(t.dataset.tab === id)));
+    return true;
+  };
+  tabs.forEach((t) => t.addEventListener('click', () => { if (show(t.dataset.tab)) dash.setLink(t.dataset.tab); }));
+  const h = location.hash.slice(1);
+  if (h) show(h);
+})();
+
+// Segmented controls bound to filters
+(() => {
+  document.querySelectorAll('.ie-seg[data-param]').forEach((g) => {
+    g.querySelectorAll('button[data-value]').forEach((b) => b.addEventListener('click', () => dash.setParams({ [g.dataset.param]: b.dataset.value })));
+  });
+  dash.onData(() => {
+    const p = dash.params();
+    document.querySelectorAll('.ie-seg[data-param]').forEach((g) => {
+      const cur = p[g.dataset.param] ?? g.dataset.default;
+      g.querySelectorAll('button[data-value]').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.value === cur)));
+    });
+  });
+})();
+</script>
+
+<script>
+// Summary and scenario charts
+dash.draw('movers', (el) => {
+  const got = IE.frame(el, ['scenarios']); if (!got) return;
+  const [rows] = got; const c = dash.colors;
+  const max = d3.max(rows, (r) => r.movers + r.other_plans_double);
+  IE.hbars(el, {
+    rows, label: (r) => r.scenario, domain: [0, max * 1.02], fmtAxis: (v) => d3.format(',')(v / 1000) + 'k',
+    parts: (r) => {
+      const col = r.set.startsWith('Student') ? c[0] : 'var(--cds-chart-muted)';
+      return [{ x0: 0, x1: r.movers, color: col }, { x0: r.movers + r.other_plans_half, x1: r.movers + r.other_plans_double, color: col, opacity: 0.3 },
+        { x0: r.movers + r.other_plans_same - max * 0.002, x1: r.movers + r.other_plans_same + max * 0.002, color: col }];
+    },
+    end: (r) => '+' + d3.format('.0f')(r.other_plans_half / 1000) + 'k to +' + d3.format('.0f')(r.other_plans_double / 1000) + 'k',
+    tip: (r) => [r.scenario + ' · ' + r.set, [['IEHP movers', IE.F.int(r.movers)], ['Other plans, half rate', IE.F.int(r.other_plans_half)], ['Other plans, same rate', IE.F.int(r.other_plans_same)], ['Other plans, double rate', IE.F.int(r.other_plans_double)], ['FFS multiple (IEHP only)', IE.F.x(r.ffs_multiple)]]],
+  });
+});
+
+dash.draw('mix', (el) => {
+  const got = IE.frame(el, ['finance_mix']); if (!got) return;
+  const [rows] = got;
+  const lo = Math.min(0, d3.min(rows, (r) => r.net_effect_iehp)), hi = Math.max(0, d3.max(rows, (r) => r.net_effect_iehp));
+  const pad = (hi - lo) * 0.05;
+  IE.hbars(el, {
+    rows, label: (r) => r.mix + ' leavers', domain: [lo - pad, hi + pad], ref: 0, rowH: 40,
+    fmtAxis: (v) => (v < 0 ? '−' : '') + '$' + d3.format(',.0f')(Math.abs(v) / 1e6) + 'M',
+    parts: (r) => [{ x0: 0, x1: r.net_effect_iehp, color: r.net_effect_iehp < 0 ? 'var(--cds-chart-status-critical)' : dash.colors[0] }],
+    end: (r) => IE.F.usdMs(r.net_effect_iehp),
+    tip: (r) => [r.mix + ' group', [['Adults with chronic illness', IE.F.pct0(r.chronic_share)], ['Cost vs payment', IE.F.n2(r.cost_factor) + '×'], ['Net effect on IEHP', IE.F.usdMs(r.net_effect_iehp)], ['Net effect on State, year 1', IE.F.usdMs(r.net_effect_state_year1)]]],
+  });
+});
+
+dash.draw('scen-table', (tb) => {
+  tb.replaceChildren();
+  const d = dash.data('scenarios'); if (d.status !== 'ok') return;
+  for (const r of d.data) {
+    const tr = document.createElement('tr'); tr.dataset.key = r.scenario_id;
+    const cells = [r.scenario, r.set, IE.F.int(r.movers), IE.F.pct1(r.share_of_iehp_medical), IE.F.int(r.riverside), IE.F.int(r.san_bernardino), IE.F.x(r.ffs_multiple), IE.F.x(r.ffs_multiple_lag_adj)];
+    cells.forEach((v, i) => { const td = document.createElement('td'); if (i < 2) td.className = 'txt'; td.textContent = v; tr.appendChild(td); });
+    tb.appendChild(tr);
+  }
+});
+
+dash.draw('extra', (el) => {
+  const got = IE.frame(el, ['extra_patients']); if (!got) return;
+  const [rows] = got; const c = dash.colors;
+  const order = ['guide_low', 'guide_mid', 'guide_high', 'board_low', 'board_mid', 'board_high'];
+  const names = { guide_low: 'Guide low 110,000', guide_mid: 'Guide middle 119,600', guide_high: 'Guide high 130,000', board_low: 'Board low 100,000', board_mid: 'Board mid 132,000', board_high: 'Board high 155,000' };
+  const defs = [['a', c[2], 'broad'], ['b', c[0], 'deduplicated'], ['e', c[1], 'address-capped']];
+  const items = [];
+  for (const s of order) for (const [dfn, col, lab] of defs) {
+    const r0 = rows.find((r) => r.scenario_id === s && r.definition === dfn && r.dormancy === 0);
+    const r1 = rows.find((r) => r.scenario_id === s && r.definition === dfn && r.dormancy > 0);
+    if (r0 && r1) items.push({ s, dfn, col, lab, r0, r1 });
+  }
+  const max = d3.max(items, (it) => it.r1.extra_per_accepting_provider_hi);
+  IE.hbars(el, {
+    rows: items, rowH: 15, domain: [0, max * 1.04],
+    label: (it) => (it.dfn === 'b' ? names[it.s] : ''),
+    parts: (it) => [
+      { x0: it.r0.extra_per_accepting_provider_lo, x1: it.r0.extra_per_accepting_provider_hi, color: it.col },
+      { x0: it.r1.extra_per_accepting_provider_lo, x1: it.r1.extra_per_accepting_provider_hi, color: it.col, thin: true },
+    ],
+    tip: (it) => [names[it.s] + ' · definition ' + it.dfn + ' (' + it.lab + ')', [
+      ['Records', IE.F.int(it.r0.providers)],
+      ['All active, 65% accept', IE.F.n0(it.r0.extra_per_accepting_provider_lo)],
+      ['All active, 40% accept', IE.F.n0(it.r0.extra_per_accepting_provider_hi)],
+      ['A third dormant, 65%', IE.F.n0(it.r1.extra_per_accepting_provider_lo)],
+      ['A third dormant, 40%', IE.F.n0(it.r1.extra_per_accepting_provider_hi)]]],
+  });
+  const svg = d3.select(el).select('svg');
+  if (!svg.empty()) {
+    const lg = svg.append('g').attr('transform', 'translate(0,0)');
+    let xx = el.clientWidth;
+    for (const [dfn, col, lab] of defs.slice().reverse()) {
+      const t = lg.append('text').attr('class', 'ie-tick').attr('y', 8).text(dfn + ' ' + lab);
+      xx -= t.node().getComputedTextLength(); t.attr('x', xx); xx -= 14;
+      lg.append('rect').attr('x', xx).attr('y', 2).attr('width', 9).attr('height', 9).attr('rx', 2).style('fill', col); xx -= 12;
+    }
+  }
+});
+
+dash.draw('ffs', (el) => {
+  const got = IE.frame(el, ['ffs_series']); if (!got) return;
+  const [rows] = got; const c = dash.colors;
+  const t = (m) => new Date(m + '-01T00:00:00Z');
+  const ser = [['Riverside', c[0]], ['San Bernardino', c[1]]].map(([k, col]) => ({ name: k, color: col, line: true, pts: rows.map((r) => ({ x: t(r.month), y: r[k], hollow: r.status !== 'F', r: 2.5, d: r })) }));
+  IE.xy(el, {
+    series: ser, xType: 'time', xDomain: d3.extent(rows, (r) => t(r.month)), yDomain: [0, d3.max(rows, (r) => Math.max(r.Riverside, r['San Bernardino'])) * 1.1],
+    xFmt: d3.utcFormat('%b %Y'), yFmt: (v) => d3.format(',')(v / 1000) + 'k', endLabels: true,
+    tip: (p, s) => [d3.utcFormat('%B %Y')(p.x) + (p.d.status !== 'F' ? ' (preliminary)' : ''), [[s.name, IE.F.int(p.y), s.color], ['Both counties', IE.F.int(p.d.total)]]],
+  });
+});
+</script>
+
+<script>
+// Access-gap charts
+dash.draw('map', (el) => {
+  const got = IE.frame(el, ['zcta']); if (!got) return;
+  const [rows] = got; if (!el.clientWidth) return;
+  const mv = dash.params().mapvar ?? 'catchment';
+  const W = el.clientWidth, H = Math.round(Math.max(300, Math.min(560, W * 0.62)));
+  const feats = rows.filter((r) => r.geom).map((r) => ({ type: 'Feature', properties: r, geometry: JSON.parse(r.geom) }));
+  const fc = { type: 'FeatureCollection', features: feats };
+  const legendH = 34;
+  const proj = d3.geoMercator().fitExtent([[4, 4], [W - 4, H - legendH - 4]], fc);
+  const path = d3.geoPath(proj);
+  const svg = d3.select(el).append('svg').attr('width', '100%').attr('viewBox', `0 0 ${W} ${H}`).attr('role', 'img');
+  const ranked = (r) => r.min_base_ok === true && r.rank_equal != null;
+  const lightC = IE.css('--color-panel') || '#fff', darkC = IE.css('--cds-chart-status-critical') || dash.colors[0];
+  const ramp = d3.interpolateRgb(d3.interpolateRgb(lightC, darkC)(0.12), darkC);
+  let colorOf, legend, valText;
+  if (mv === 'tier') {
+    const tc = { 1: ramp(1), 2: ramp(0.6), 3: ramp(0.3), 0: ramp(0.02) };
+    colorOf = (r) => tc[r.tier];
+    legend = [['Tier 1', tc[1]], ['Tier 2', tc[2]], ['Tier 3', tc[3]], ['Not flagged', tc[0]]];
+    valText = (r) => (r.tier ? 'Tier ' + r.tier : 'Not flagged');
+  } else {
+    const field = mv === 'raw' ? 'eb_per1000_pcp__b' : 'fca_gvar_pcp__b';
+    const vals = rows.filter(ranked).map((r) => r[field]).filter((v) => v != null);
+    const q = d3.scaleQuantile(vals, [4, 3, 2, 1, 0]);
+    colorOf = (r) => ramp(q(r[field]) / 4 * 0.9 + 0.05);
+    const th = q.quantiles();
+    const edges = [d3.min(vals)].concat(th).concat([d3.max(vals)]);
+    legend = [0, 1, 2, 3, 4].map((i) => [IE.F.n1(edges[i]) + '–' + IE.F.n1(edges[i + 1]), ramp((4 - i) / 4 * 0.9 + 0.05)]);
+    valText = (r) => (r[field] == null ? '—' : IE.F.n2(r[field]) + ' per 1,000');
+  }
+  const tt = IE.tip(el);
+  svg.append('g').selectAll('path').data(feats).join('path').attr('d', path)
+    .style('fill', (f) => (ranked(f.properties) ? colorOf(f.properties) : 'var(--cds-chart-muted)'))
+    .style('fill-opacity', (f) => (ranked(f.properties) ? 1 : 0.35))
+    .style('stroke', 'var(--color-panel)').style('stroke-width', 0.6)
+    .on('mousemove', function (ev, f) {
+      d3.select(this).style('stroke', 'var(--color-fg)').style('stroke-width', 1.4).raise();
+      const r = f.properties;
+      tt.show(ev, r.zcta + ' · ' + r.county, [['Eligibles (Sept 2026)', r.elig_2026_09 == null ? 'suppressed' : IE.F.int(r.elig_2026_09)],
+        ['Catchment PC per 1,000', r.fca_gvar_pcp__b == null ? '—' : IE.F.n2(r.fca_gvar_pcp__b)], ['Raw ratio per 1,000', r.eb_per1000_pcp__b == null ? '—' : IE.F.n2(r.eb_per1000_pcp__b)],
+        ['Shortfall', ranked(r) ? (r.tier ? 'Tier ' + r.tier : 'not flagged') + ', rank ' + r.rank_equal : 'not ranked']]);
+    })
+    .on('mouseleave', function () { d3.select(this).style('stroke', 'var(--color-panel)').style('stroke-width', 0.6); tt.hide(); });
+  const lg = svg.append('g').attr('transform', `translate(4,${H - legendH + 12})`);
+  let xx = 0;
+  for (const [lab, col] of legend.concat([['Not ranked', null]])) {
+    lg.append('rect').attr('x', xx).attr('y', 0).attr('width', 12).attr('height', 12).attr('rx', 2).style('fill', col || 'var(--cds-chart-muted)').style('fill-opacity', col ? 1 : 0.35);
+    const t = lg.append('text').attr('class', 'ie-tick').attr('x', xx + 16).attr('y', 10).text(lab);
+    xx += 16 + t.node().getComputedTextLength() + 12;
+  }
+  const lw = lg.node().getBBox().width;
+  if (lw > W - 8) lg.attr('transform', `translate(4,${H - legendH + 12}) scale(${(W - 8) / lw})`);
+});
+
+dash.draw('tiers', (tb) => {
+  tb.replaceChildren();
+  const d = dash.data('zcta'); if (d.status !== 'ok') return;
+  const rows = d.data.filter((r) => r.tier > 0).sort((a, b) => a.tier - b.tier || a.rank_equal - b.rank_equal);
+  for (const r of rows) {
+    const tr = document.createElement('tr');
+    const vals = [r.zcta, r.county, IE.F.int(r.elig_2026_09), r.rank_equal, r.rank_sweep_p5, r.rank_sweep_p95, r.raw_ratio_rank_EB_pcp];
+    vals.forEach((v, i) => { const td = document.createElement('td'); if (i < 2) td.className = 'txt'; td.textContent = String(v); tr.appendChild(td); });
+    const td = document.createElement('td'); const s = document.createElement('span'); s.className = 'ie-pill t' + r.tier; s.textContent = String(r.tier); td.appendChild(s); tr.appendChild(td);
+    tb.appendChild(tr);
+  }
+});
+
+dash.draw('rawcat', (el) => {
+  const got = IE.frame(el, ['zcta']); if (!got) return;
+  const [rows] = got;
+  const pts = rows.filter((r) => r.min_base_ok === true && r.eb_per1000_pcp__b > 0 && r.fca_gvar_pcp__b > 0);
+  const rs = d3.scaleSqrt([0, d3.max(pts, (r) => r.elig_2026_09)], [2, 11]);
+  const tierCol = { 1: 'var(--cds-chart-status-critical)', 2: dash.colors[1], 3: dash.colors[0] };
+  const groups = [0, 3, 2, 1].map((t) => ({ name: t ? 'Tier ' + t : 'Not flagged', color: t ? tierCol[t] : 'var(--cds-chart-muted)', line: false,
+    pts: pts.filter((r) => r.tier === t).map((r) => ({ x: r.eb_per1000_pcp__b, y: r.fca_gvar_pcp__b, r: rs(r.elig_2026_09), d: r })) }));
+  const ex = d3.extent(pts, (r) => r.eb_per1000_pcp__b), ey = d3.extent(pts, (r) => r.fca_gvar_pcp__b);
+  IE.xy(el, {
+    series: groups, xType: 'log', yType: 'log', xDomain: [ex[0] * 0.8, ex[1] * 1.2], yDomain: [ey[0] * 0.8, ey[1] * 1.2],
+    xFmt: d3.format('~g'), yFmt: d3.format('~g'), xLabel: 'Raw ZIP ratio, PC records per 1,000 (smoothed)', yLabel: 'Catchment, per 1,000',
+    tip: (p) => [p.d.zcta + ' · ' + p.d.county, [['Eligibles', IE.F.int(p.d.elig_2026_09)], ['Raw ratio', IE.F.n2(p.x)], ['Catchment', IE.F.n2(p.y)], ['Tier', p.d.tier ? String(p.d.tier) : 'not flagged']]],
+  });
+});
+
+dash.draw('neigh', (el) => {
+  const got = IE.frame(el, ['neighbours']); if (!got) return;
+  const names = { pcp: 'Primary care (MD + NP)', pcp_md: 'Primary-care physicians', np: 'Nurse practitioners', mh: 'Mental health', psychiatrist: 'Psychiatrists', cardiology: 'Cardiology', obgyn: 'OB/GYN', endocrinology: 'Endocrinology', specialist_all: 'All specialists', clinic_all: 'Clinics', dental: 'Dental (source F)' };
+  const rows = got[0].slice().sort((a, b) => a.ie_to_neighbour_ratio - b.ie_to_neighbour_ratio);
+  IE.hbars(el, {
+    rows, label: (r) => names[r.group] || r.group, domain: [0, Math.max(1.1, d3.max(rows, (r) => r.ie_to_neighbour_ratio) * 1.05)], ref: 1, rowH: 24,
+    fmtAxis: d3.format('.1f'),
+    parts: (r) => [{ x0: 0, x1: r.ie_to_neighbour_ratio, color: r.ie_to_neighbour_ratio < 1 ? dash.colors[0] : 'var(--cds-chart-muted)' }],
+    end: (r) => IE.F.n2(r.ie_to_neighbour_ratio),
+    tip: (r) => [names[r.group] || r.group, [['IE / neighbouring counties', IE.F.n2(r.ie_to_neighbour_ratio)], ['IE / LA, Orange, San Diego', IE.F.n2(r.ie_to_la_oc_sd_ratio)], ['IE accessible per 1,000', IE.F.n2(r.ie_eligible_weighted_mean)], ['Neighbours per 1,000', IE.F.n2(r.neighbour_counties_mean)]]],
+  });
+});
+</script>
+
+<script>
+// Provider supply charts
+dash.draw('defs', (el) => {
+  const got = IE.frame(el, ['supply_definitions']); if (!got) return;
+  const grp = dash.params().supgroup ?? 'pcp';
+  const lab = { a: 'a · broad', b: 'b · deduplicated', c: 'c · strict', d: 'd · billable at site', e: 'e · address-capped' };
+  const rows = got[0].filter((r) => r.group === grp).sort((a, b) => a.definition.localeCompare(b.definition));
+  const c = dash.colors;
+  IE.hbars(el, {
+    rows, label: (r) => lab[r.definition] || r.definition, domain: [0, d3.max(rows, (r) => r.records_or_npizip) * 1.02], rowH: 30,
+    parts: (r) => [{ x0: 0, x1: r.riverside, color: c[0] }, { x0: r.riverside, x1: r.riverside + r.san_bernardino, color: c[1] }],
+    end: (r) => IE.F.int(r.records_or_npizip),
+    tip: (r) => [lab[r.definition] || r.definition, [['Riverside', IE.F.int(r.riverside), c[0]], ['San Bernardino', IE.F.int(r.san_bernardino), c[1]], ['Total records', IE.F.int(r.records_or_npizip)], ['Unique NPIs', r.unique_npi == null ? '—' : IE.F.int(r.unique_npi)]]],
+  });
+});
+
+dash.draw('chcf', (el) => {
+  const got = IE.frame(el, ['chcf_check']); if (!got) return;
+  const rows = got[0]; const c = dash.colors;
+  IE.hbars(el, {
+    rows, label: (r) => r.measure, domain: [0, d3.max(rows, (r) => Math.max(r.E_IE_per_100k, r.CHCF_IE_all_payer_per_100k)) * 1.04], rowH: 34,
+    parts: (r) => [{ x0: 0, x1: r.E_IE_per_100k, color: c[0], half: 1 }, { x0: 0, x1: r.CHCF_IE_all_payer_per_100k, color: 'var(--cds-chart-muted)', half: 2 }],
+    end: (r) => IE.F.pct0(r.ratio_E_to_CHCF_IE),
+    tip: (r) => [r.measure, [['FFS listing, per 100k', IE.F.n1(r.E_IE_per_100k), c[0]], ['CHCF all-payer, per 100k', IE.F.n1(r.CHCF_IE_all_payer_per_100k), 'var(--cds-chart-muted)'], ['Ratio', IE.F.pct0(r.ratio_E_to_CHCF_IE)]]],
+  });
+});
+
+dash.draw('lorenz', (el) => {
+  const got = IE.frame(el, ['lorenz']); if (!got) return;
+  const rows = got[0]; const c = dash.colors;
+  const ser = d3.groups(rows, (r) => r.series).map(([name, pts], i) => ({
+    name: name + ' (Gini ' + IE.F.n2(pts[0].gini) + ')', color: i ? c[0] : 'var(--cds-chart-muted)', line: true,
+    pts: pts.map((p) => ({ x: p.zcta_share, y: p.cumulative_share, r: 0 })),
+  }));
+  IE.xy(el, {
+    series: ser, xDomain: [0, 1], yDomain: [0, 1], xFmt: d3.format('.0%'), yFmt: d3.format('.0%'), diag: true,
+    xLabel: 'Share of ZCTAs', yLabel: 'Cumulative share',
+    tip: (p, s) => [s.name, [['Share of ZCTAs', IE.F.pct0(p.x)], ['Cumulative share', IE.F.pct1(p.y)]]],
+  });
+  const svg = d3.select(el).select('svg');
+  if (!svg.empty()) {
+    let yy = 14;
+    for (const s of ser) {
+      svg.append('rect').attr('x', 70).attr('y', yy - 8).attr('width', 10).attr('height', 3).style('fill', s.color);
+      svg.append('text').attr('class', 'ie-tick').attr('x', 86).attr('y', yy).text(s.name); yy += 16;
+    }
+  }
+});
+
+dash.draw('flag', (el) => {
+  const got = IE.frame(el, ['medicaid_flag']); if (!got) return;
+  const rows = got[0].slice().sort((a, b) => b.flagged_share - a.flagged_share);
+  const title = (s) => s.toLowerCase().replace(/(^|[\s/(])\w/g, (m) => m.toUpperCase());
+  IE.hbars(el, {
+    rows, label: (r) => title(r.ptype_desc), domain: [0, Math.max(0.05, d3.max(rows, (r) => r.flagged_share) * 1.08)], rowH: 24, fmtAxis: d3.format('.0%'),
+    parts: (r) => [{ x0: 0, x1: r.flagged_share, color: dash.colors[0] }],
+    end: (r) => IE.F.int(r.flagged) + ' of ' + IE.F.int(r.rows),
+    tip: (r) => [title(r.ptype_desc) + ' (' + r.ptype + ')', [['Rows', IE.F.int(r.rows)], ['Flagged', IE.F.int(r.flagged)], ['Share', IE.F.pct1(r.flagged_share)]]],
+  });
+});
+</script>
+
+<script>
+// Finance charts and tables
+dash.draw('where', (el) => {
+  const got = IE.frame(el, ['finance_scenarios']); if (!got) return;
+  const rows = got[0];
+  IE.hbars(el, {
+    rows, label: (r) => r.case + ' · ' + IE.F.int(r.movers), domain: [0, d3.max(rows, (r) => r.revenue_lost) * 1.02], rowH: 40,
+    fmtAxis: (v) => '$' + d3.format(',.0f')(v / 1e6) + 'M',
+    parts: (r) => {
+      const a = r.medical_no_longer_paid, b = a + r.variable_ops_saved;
+      return [{ x0: 0, x1: a, color: 'var(--cds-chart-muted)' }, { x0: a, x1: b, color: dash.colors[0] }, { x0: b, x1: r.revenue_lost, color: 'var(--cds-chart-status-critical)' }];
+    },
+    end: (r) => IE.F.usdM(r.net_effect) + ' net',
+    tip: (r) => [r.case + ' case · ' + IE.F.int(r.movers) + ' movers', [
+      ['Revenue lost', IE.F.usdM(r.revenue_lost)], ['Medical no longer paid', IE.F.usdM(r.medical_no_longer_paid), 'var(--cds-chart-muted)'],
+      ['Variable ops saved', IE.F.usdM(r.variable_ops_saved), dash.colors[0]], ['Net loss to IEHP', IE.F.usdM(r.net_effect), 'var(--cds-chart-status-critical)']]],
+  });
+});
+
+dash.draw('fin-table', (tb) => {
+  tb.replaceChildren();
+  const d = dash.data('finance_scenarios'); if (d.status !== 'ok') return;
+  for (const r of d.data) {
+    const tr = document.createElement('tr');
+    [r.case, IE.F.int(r.movers), IE.F.usdM(r.revenue_lost), IE.F.usdM(r.medical_no_longer_paid), IE.F.usdM(r.variable_ops_saved), IE.F.usdM(r.stranded_fixed_cost), IE.F.usdMs(r.margin_given_up), IE.F.usdM(r.net_effect), IE.F.usdMs(r.state_net_year1)]
+      .forEach((v, i) => { const td = document.createElement('td'); if (!i) td.className = 'txt'; td.textContent = v; tr.appendChild(td); });
+    tb.appendChild(tr);
+  }
+});
+
+dash.draw('seg-table', (tb) => {
+  tb.replaceChildren();
+  const d = dash.data('finance_segments'); if (d.status !== 'ok') return;
+  for (const r of d.data) {
+    const tr = document.createElement('tr');
+    [r.segment, IE.F.pct1(r.share), IE.F.usd(r.monthly_payment)].forEach((v, i) => { const td = document.createElement('td'); if (!i) td.className = 'txt'; td.textContent = v; tr.appendChild(td); });
+    tb.appendChild(tr);
+  }
+});
+</script>
+
+<script>
+// Robustness charts
+dash.draw('ranks', (el) => {
+  const got = IE.frame(el, ['zcta']); if (!got) return;
+  const rows = got[0].filter((r) => r.rank_equal != null).sort((a, b) => a.rank_equal - b.rank_equal).slice(0, 25);
+  const col = (r) => (r.tier === 1 ? 'var(--cds-chart-status-critical)' : r.tier === 2 ? dash.colors[1] : 'var(--cds-chart-muted)');
+  IE.hbars(el, {
+    rows, rowH: 16, label: (r) => r.zcta + ' ' + (r.county === 'Riverside' ? 'Riv' : 'SB'), domain: [0, d3.max(rows, (r) => r.rank_sweep_p95) * 1.04],
+    parts: (r) => [{ x0: r.rank_sweep_p5, x1: r.rank_sweep_p95, color: col(r), thin: true }],
+    dots: (r) => [{ x: r.rank_equal, color: col(r), r: 3.5 }],
+    tip: (r) => [r.zcta + ' · ' + r.county, [['Rank, equal weights', String(r.rank_equal)], ['Rank 5th–95th pct', r.rank_sweep_p5 + '–' + r.rank_sweep_p95], ['Top decile, min over draws', IE.F.pct0(r.top_decile_freq_combined_min)], ['Tier', r.tier ? String(r.tier) : 'not flagged']]],
+  });
+});
+
+dash.draw('demand', (el) => {
+  const got = IE.frame(el, ['stability_demand']); if (!got) return;
+  const rows = got[0].slice().sort((a, b) => a.realised_cv_of_zcta_transition_share - b.realised_cv_of_zcta_transition_share); const c = dash.colors;
+  const keys = [['mean_spearman_vs_baseline_equal_ZCTA', 'Mean rank correlation', c[0]], ['p5_spearman_equal_ZCTA', '5th percentile', c[1]], ['top_quartile_retention_ZCTA', 'Top quartile kept', c[2]]];
+  const ser = keys.map(([k, n, col]) => ({ name: n, color: col, line: true, pts: rows.map((r) => ({ x: r.realised_cv_of_zcta_transition_share, y: r[k], d: r })) }));
+  const lo = d3.min(ser.flatMap((s) => s.pts.map((p) => p.y)));
+  IE.xy(el, {
+    series: ser, xDomain: d3.extent(rows, (r) => r.realised_cv_of_zcta_transition_share), yDomain: [Math.floor(lo * 20) / 20, 1],
+    xFmt: d3.format('.1f'), yFmt: d3.format('.2f'), xLabel: 'Unevenness of movers across ZCTAs (CV)', endLabels: true,
+    tip: (p, s) => ['CV ' + IE.F.n2(p.x) + ' · Dirichlet alpha ' + IE.F.int(p.d.alpha), [[s.name, IE.F.n2(p.y), s.color]]],
+  });
+});
+
+dash.draw('corr', (el) => {
+  const got = IE.frame(el, ['correlations']); if (!got) return;
+  const fam = dash.params().corrfam ?? 'requested';
+  const rows = got[0].filter((r) => r.family === fam && r.estimate != null).sort((a, b) => a.estimate - b.estimate);
+  const lo = Math.min(-0.2, d3.min(rows, (r) => r.ci_lo ?? r.estimate)), hi = Math.max(0.2, d3.max(rows, (r) => r.ci_hi ?? r.estimate));
+  IE.hbars(el, {
+    rows, rowH: 20, label: (r) => r.question, domain: [lo, hi], ref: 0, fmtAxis: d3.format('.1f'),
+    parts: (r) => (r.ci_lo != null ? [{ x0: r.ci_lo, x1: r.ci_hi, color: r.significant ? dash.colors[0] : 'var(--cds-chart-muted)', thin: true }] : []),
+    dots: (r) => [{ x: r.estimate, color: r.significant ? dash.colors[0] : 'var(--cds-chart-muted)', hollow: !r.significant, r: 3.5 }],
+    tip: (r) => [r.question, [['rho', IE.F.n2(r.estimate)], ['95% interval', r.ci_lo == null ? '—' : IE.F.n2(r.ci_lo) + ' to ' + IE.F.n2(r.ci_hi)], ['BH-adjusted p', r.p_adj_BH == null ? '—' : d3.format('.3g')(r.p_adj_BH)], ['ZCTAs', IE.F.int(r.n)]]],
+  });
+});
+</script>
+
+</div>
+</body>
+</html>

@@ -69,12 +69,12 @@ class TestSupply(unittest.TestCase):
 
 
 class TestScenarios(unittest.TestCase):
-    def test_guide_rounding(self):
-        base = 1_321_983
-        self.assertEqual(round(base * 0.14), 185_078)
-        self.assertEqual(round(base / 7), 188_855)
+    def test_guide_scenarios_nov1(self):
         sc = pd.read_csv(TAB / "s04_scenarios_movers.csv")
-        self.assertIn(100_000, sc.movers.tolist()); self.assertIn(132_000, sc.movers.tolist()); self.assertIn(155_000, sc.movers.tolist())
+        movers = sc.movers.tolist()
+        for m in (110_000, 119_600, 130_000, 100_000, 132_000, 155_000):
+            self.assertIn(m, movers)
+        self.assertAlmostEqual(119_600 / 1_321_983, 0.0905, places=4)
 
     def test_all_plan_exceeds_iehp_only(self):
         ap = pd.read_csv(TAB / "s04_all_plan_mover_scenarios.csv")

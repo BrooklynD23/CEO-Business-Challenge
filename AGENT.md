@@ -61,10 +61,10 @@ Data flow: `scripts/download_data.py` -> `data/raw/<source_key>/` (immutable) ->
   -> s02b diagnostics -> s03 providers per 1,000 eligibles + E2SFCA catchment (straight-line distance, a travel-time proxy)
   -> s04 scenarios -> s05a covariates -> s05b correlations (Spearman + BH, count models, Moran's I/LISA) -> s06 gap ranking
   + stability tests -> s08 figures -> s07 quality report (runs last).
-- **Scenarios** (owner decision 2026-11-02): primary set is the student guide's 10/14/18% of 1,321,983 (`SCEN_GUIDE`,
-  tagged `guide_primary`; 1-in-7 kept as a variant). IEHP Governing Board 100k / 132k / 155k (`SCEN_IEHP`, tagged
-  `iehp_comparison`) stays alongside. The guide's 14% and 18% exceed IEHP's own statement; that misalignment is documented
-  in `research/analysis_findings.md` ("Scenario alignment") and must stay visible in any output.
+- **Scenarios** (Student Guide updated 2026-11-01): primary set is 110,000 / 119,600 / 130,000 IEHP movers (`SCEN_GUIDE`,
+  tagged `guide_primary`; 119,600 is IEHP's own estimate). `GUIDE_MID_SHARE` (~9.05%) drives the demand uplift in s03/s06.
+  IEHP Governing Board 100k / 132k / 155k (`SCEN_IEHP`, tagged `iehp_comparison`) stays alongside. The old 10/14/18% set is
+  superseded. The challenge's finance model is `provided docs/...Financial Impacts Modeling updated Nov 1.xlsx`.
 - The s06 ranking is "general FFS supply shortfall among all Medi-Cal eligibles", not where transitioning members lose access.
 - `tests/test_analysis_outputs.py` asserts on committed outputs (e.g. 169 ZCTAs, 1,871,886 eligibles for 2026-09, no
   provider names/phones in processed files). Rerunning the pipeline must keep these passing.

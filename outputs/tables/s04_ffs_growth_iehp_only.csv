@@ -1,12 +1,10 @@
 scenario,movers,existing_ffs_base,existing_ffs,movers_per_existing_ffs,ffs_population_multiple,set
-Guide low 10%,132198,as published 2026-09 (prelim.),99206.0,1.3325605306130677,2.3325605306130677,guide_primary
-Guide low 10%,132198,lag-adjusted (mean 2026-06..08) [ESTIMATE],112539.0,1.1746861088156106,2.1746861088156106,guide_primary
-Guide mid 14.0%,185078,as published 2026-09 (prelim.),99206.0,1.8655928068866803,2.86559280688668,guide_primary
-Guide mid 14.0%,185078,lag-adjusted (mean 2026-06..08) [ESTIMATE],112539.0,1.644567660988635,2.6445676609886353,guide_primary
-Guide mid 1-in-7,188855,as published 2026-09 (prelim.),99206.0,1.9036651009011551,2.903665100901155,guide_primary
-Guide mid 1-in-7,188855,lag-adjusted (mean 2026-06..08) [ESTIMATE],112539.0,1.6781293595997833,2.678129359599783,guide_primary
-Guide high 18%,237957,as published 2026-09 (prelim.),99206.0,2.398615003124811,3.398615003124811,guide_primary
-Guide high 18%,237957,lag-adjusted (mean 2026-06..08) [ESTIMATE],112539.0,2.114440327353184,3.114440327353184,guide_primary
+"Guide low ~8% (110,000)",110000,as published 2026-09 (prelim.),99206.0,1.1088039029897385,2.1088039029897385,guide_primary
+"Guide low ~8% (110,000)",110000,lag-adjusted (mean 2026-06..08) [ESTIMATE],112539.0,0.9774389322812536,1.9774389322812536,guide_primary
+"Guide mid ~9% (IEHP 119,600)",119600,as published 2026-09 (prelim.),99206.0,1.2055722436142975,2.2055722436142977,guide_primary
+"Guide mid ~9% (IEHP 119,600)",119600,lag-adjusted (mean 2026-06..08) [ESTIMATE],112539.0,1.0627426936439812,2.062742693643981,guide_primary
+"Guide high ~10% (130,000)",130000,as published 2026-09 (prelim.),99206.0,1.3104046126242364,2.3104046126242364,guide_primary
+"Guide high ~10% (130,000)",130000,lag-adjusted (mean 2026-06..08) [ESTIMATE],112539.0,1.1551551017869361,2.155155101786936,guide_primary
 "Low (IEHP 'more than 100,000')",100000,as published 2026-09 (prelim.),99206.0,1.0080035481724896,2.0080035481724896,iehp_comparison
 "Low (IEHP 'more than 100,000')",100000,lag-adjusted (mean 2026-06..08) [ESTIMATE],112539.0,0.8885808475284124,1.8885808475284123,iehp_comparison
 Mid (IEHP 'about 10%' of Medi-Cal),132000,as published 2026-09 (prelim.),99206.0,1.3305646835876863,2.3305646835876863,iehp_comparison

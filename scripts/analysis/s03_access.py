@@ -45,7 +45,7 @@ bc["ffs_share"] = bc["Fee-for-Service"] / (bc["Fee-for-Service"] + bc["Managed C
 cty = gpd.read_file(f"zip://{RAW / 'X_tiger_county_2020' / 'cb_2020_us_county_500k.zip'}")
 fips2name = cty[cty.STATEFP == "06"].set_index("GEOID").NAME.to_dict()
 dem["county_name2"] = dem.county_fips.map(fips2name)
-S_MOVE = 1 / 7                            # guide's middle scenario, applied to managed-care members, uniformly within county
+S_MOVE = GUIDE_MID_SHARE                  # guide's middle scenario (IEHP 119,600 = ~9.05%), applied to managed-care members, uniformly within county
 bc["scen_mult"] = (bc["Fee-for-Service"] + S_MOVE * bc["Managed Care"]) / (bc["Fee-for-Service"] + bc["Managed Care"])
 dem["scen_mult"] = dem.county_name2.map(bc.scen_mult).fillna(bc.scen_mult.median())
 

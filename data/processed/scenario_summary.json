@@ -1,12 +1,12 @@
 {
   "guide_check": {
-    "guide_text": "about 190,000 at about 14% (1 in 7)",
-    "at_14_0_pct": 185078,
-    "at_1_in_7": 188855,
-    "guide_190k_implies_share": 0.1437234820720085,
-    "diff_190k_vs_14pct": 4922,
-    "diff_190k_vs_1_in_7": 1145,
-    "rounding_note": "190,000 implies 14.37%; 14.0% gives 185,078 (about 185,000); exactly 1/7 gives 188,855 (about 189,000). The guide overstates its own 'about 14%' row by 1,100-5,000 members."
+    "guide_text": "Approx 8% about 110,000; Approx 9% about 119,600 (IEHP); Approx 10% about 130,000 (guide updated 2026-11-01)",
+    "implied_shares": {
+      "Guide low ~8% (110,000)": 0.08320833172589966,
+      "Guide mid ~9% (IEHP 119,600)": 0.09047014976743271,
+      "Guide high ~10% (130,000)": 0.09833711931242686
+    },
+    "rounding_note": "Shares of 1,321,983 are 8.32%, 9.05% and 9.83%; the guide's 'approx' labels round these."
   },
   "vintage": {
     "ffs_two_counties_2026_09_as_published": 99206.0,
