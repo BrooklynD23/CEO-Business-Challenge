@@ -14,11 +14,11 @@ Analysis workstream, 2026-11-02. Labels: `[COMPUTED: script]`, `[VERIFIED: sourc
 
 | # | Finding | Headline | Confidence |
 |---|---|---|---|
-| 1 | The FFS population multiplies about 2 to 3.5 times, and IEHP-only framing understates it by 14% to 57% | Mid 132,000 on 99,206 existing FFS = 2.33x (2.17x lag-adjusted) | Medium |
-| 2 | On paper the extra load per PC record is small, so limits are acceptance, dormancy, place and concentration | Mid: 32 to 53 extra patients per accepting PC record (b); 49 to 80 with 34% dormant | Low to medium |
+| 1 | The FFS population multiplies about 2 to 3.5 times, and IEHP-only framing understates it by 14% to 57% | Guide middle 119,600 on 99,206 existing FFS = 2.21x (2.06x lag-adjusted) | Medium |
+| 2 | On paper the extra load per PC record is small, so limits are acceptance, dormancy, place and concentration | Guide middle: 29 to 48 extra patients per accepting PC record (b); 45 to 73 with 34% dormant | Low to medium |
 | 3 | Source E is nearly the whole physician workforce, so "FFS-enrolled" is not selective | E physician NPIs = 99% of CHCF all-payer (IE); PC physicians = 125% | High (comparison) |
 | 4 | The guide's raw ratio misleads: 43% of PC records sit at 100+-NPI addresses; neighbours ignored | Raw vs catchment rho 0.34 (0.18 to 0.48) | High |
-| 5 | A preliminary shortfall ranking is stable to weights, demand unevenness and dormancy, less so to supply definition; report tiers | 6 Tier 1, 4 Tier 2, 6 Tier 3 ZCTAs | Medium |
+| 5 | A preliminary shortfall ranking is stable to weights, demand unevenness and dormancy, less so to supply definition; report tiers | 6 Tier 1, 4 Tier 2, 5 Tier 3 ZCTAs | Medium |
 | 6 | Rurality is the dominant divide (rho -0.58 with RUCA); poverty is unrelated to PC supply but related to MH and dental | Non-metro PC catchment 1.26 vs 3.31 | High (association) |
 | 7 | The self-reported new-patient flag says 87% accept FFS, from a selected 4.4% of rows | Audit range 40-65% | High (number), low (meaning) |
 | 8 | Classification limits "primary care by ZIP"; Provider_Source 3 looks ORP-type | 68% of IE rows have no specialty; PC 9,778 (a) to 3,974 (e) | High |
@@ -27,7 +27,7 @@ Analysis workstream, 2026-11-02. Labels: `[COMPUTED: script]`, `[VERIFIED: sourc
 
 ## 1. How large FFS becomes, and what IEHP-only framing leaves out
 
-**Question and method.** How many members move, how much does FFS grow in the two counties, and what do Molina, Kaiser and other plans add? Arithmetic on IEHP Medi-Cal 1,321,983 (fact sheet), B 2026-09 delivery system by plan, and the scenarios in `policy_verification.md` (primary: the guide's 10/14/18%; comparison: IEHP Governing Board 2026-08-10, "more than 100,000 ... about 10%") [VERIFIED: S22]. Existing FFS = Riverside 52,453 + San Bernardino 46,753 = 99,206 (preliminary). Lag-adjusted base = mean of 2026-06 to 08 = 112,539 [ESTIMATE].
+**Question and method.** How many members move, how much does FFS grow in the two counties, and what do Molina, Kaiser and other plans add? Arithmetic on IEHP Medi-Cal 1,321,983 (fact sheet), B 2026-09 delivery system by plan, and two scenario sets. Primary: the Student Guide updated 2026-11-01, section 2.2, 110,000 / 119,600 / 130,000, whose middle is IEHP's own estimate (email to the challenge, 2026-10-23) [VERIFIED: Student Guide Nov 1, Ref 9]. Comparison: IEHP Governing Board 2026-08-10, "more than 100,000 ... about 10%" [VERIFIED: S22]. Existing FFS = Riverside 52,453 + San Bernardino 46,753 = 99,206 (preliminary). Lag-adjusted base = mean of 2026-06 to 08 = 112,539 [ESTIMATE].
 
 Non-IEHP exposed members in B 2026-09 are 374,181:
 - Kaiser 189,300
@@ -41,35 +41,23 @@ Non-IEHP mover rate = IEHP's rate x 0.5, 1.0 or 2.0. The statewide pattern (IEHP
 
 | Scenario | IEHP movers | Share of 1,321,983 | FFS multiple (99,206 base / 112,539 lag-adj.) | All-plan movers, other plans at 0.5x / 1x / 2x | Extra pts per accepting PC record (b), 65% to 40% acceptance | same, 34% dormant |
 |---|---|---|---|---|---|---|
-| PRIMARY: Guide 10% | 132,198 | 10.0% | 2.33x / 2.17x | 150,907 / 169,616 / 207,034 | 32-53 | 49-80 |
-| PRIMARY: Guide 14.0% | 185,078 | 14.0% | 2.87x / 2.64x | 211,271 / 237,463 / 289,849 | 45-74 | 69-113 |
-| PRIMARY: Guide 1-in-7 | 188,855 | 14.3% | 2.90x / 2.68x | 215,582 / 242,310 / 295,764 | 46-75 | 71-115 |
-| PRIMARY: Guide 18% | 237,957 | 18.0% | 3.40x / 3.11x | 271,633 / 305,310 / 372,662 | 58-95 | 89-145 |
-| Comparison: IEHP Low (">100,000") | 100,000 | 7.6% | 2.01x / 1.89x | 114,152 / 128,305 / 156,609 | 25-40 | 38-61 |
+| PRIMARY: Guide low | 110,000 | 8.3% | 2.11x / 1.98x | 125,567 / 141,135 / 172,270 | 27-44 | 41-67 |
+| PRIMARY: Guide middle (IEHP estimate) | 119,600 | 9.0% | 2.21x / 2.06x | 136,526 / 153,452 / 187,304 | 29-48 | 45-73 |
+| PRIMARY: Guide high | 130,000 | 9.8% | 2.31x / 2.16x | 148,398 / 166,796 / 203,592 | 32-52 | 49-79 |
+| Comparison: IEHP Low (">100,000") | 100,000 | 7.6% | 2.01x / 1.89x | 114,152 / 128,305 / 156,609 | 25-40 | 37-61 |
 | Comparison: IEHP Mid ("about 10%") | 132,000 | 10.0% | 2.33x / 2.17x | 150,681 / 169,362 / 206,724 | 32-53 | 49-80 |
 | Comparison: IEHP High (+~15k QNC, may double count) | 155,000 | 11.7% | 2.56x / 2.38x | 176,936 / 198,872 / 242,744 | 38-62 | 58-94 |
 
-Rows 1-4 are the PRIMARY set (owner decision 2026-11-02: the student guide's 10%, 14%, 18% of 1,321,983, plus the 1-in-7 variant) [COMPUTED: scripts/analysis/s04_scenarios.py]. Rows 5-7 are the IEHP Governing Board comparison set [COMPUTED: scripts/analysis/s04_scenarios.py]. The guide's 14% and 18% exceed IEHP's own public statement; see "Scenario alignment" below.
-
-**Guide rounding.** "About 190,000 at about 14%" is 14.37%. 14.0% gives 185,078 and 1/7 gives 188,855. The guide's middle row is overstated by 1,100 to 4,900. Its 132,000 and 238,000 rows are fine.
+Rows 1-3 are the PRIMARY set (Student Guide updated 2026-11-01) [COMPUTED: scripts/analysis/s04_scenarios.py]. Rows 4-6 are the IEHP Governing Board comparison set [COMPUTED: scripts/analysis/s04_scenarios.py]. The earlier guide set (10% / 14% / 18% = 132,198 / 185,078 / 237,957) is superseded and no longer computed.
 
 ### Scenario alignment: guide vs IEHP
 
-1. **The guide's upper rows exceed IEHP's statement.** IEHP's Governing Board said "more than 100,000 ... about 10% of our membership" (S22 p.31, 2026-08-10) [VERIFIED: S22, 2026-11-02; see `policy_verification.md` section 2]. That is 100,000 to 139,000. The guide's 14% (185,078) and 18% (237,957) are 1.3x and 1.7x the top of that range [COMPUTED: scripts/analysis/s04_scenarios.py].
-2. **"About 190,000" is not 14%.** It implies 14.37% of 1,321,983; 14.0% gives 185,078 and 1-in-7 gives 188,855 (`data/processed/scenario_summary.json`, `guide_check`) [COMPUTED: scripts/analysis/s04_scenarios.py].
-3. **The guide calls its ratios illustrative.** The statewide 1-in-7 is a statewide ratio (2 million of about 14 million), not an IEHP-specific one [ESTIMATE: arithmetic on S01].
-4. **Consequence for load per accepting PC record (definition b, 65% to 40% acceptance, no dormancy)** [COMPUTED: scripts/analysis/s04_scenarios.py]:
+1. **The guide and IEHP now agree.** The Nov 1 guide replaced its 10% / 14% / 18% rows with 110,000 / 119,600 / 130,000 (about 8% / 9% / 10%). All three sit inside the 100,000 to 139,000 range implied by IEHP's Governing Board statement (S22 p.31, 2026-08-10) [VERIFIED: S22; Student Guide Nov 1].
+2. **The guide's "approx" labels round.** 110,000, 119,600 and 130,000 are 8.32%, 9.05% and 9.83% of 1,321,983 (`data/processed/scenario_summary.json`, `guide_check`) [COMPUTED: scripts/analysis/s04_scenarios.py].
+3. **Demand uplift in s03 and s06 uses the guide middle.** The catchment scenario and the ranking's demand add 9.05% of managed-care members, uniform within county (was 1/7 in s03 and 10% in s06). Ranks barely move: the same 10 Tier 1-2 ZCTAs; Tier 3 loses 92356 [COMPUTED: s03_access.py, s06_ranking.py].
+4. **Spread of load per accepting PC record (definition b, 65% to 40% acceptance, no dormancy)** [COMPUTED: scripts/analysis/s04_scenarios.py]: guide 27-44 (low) to 32-52 (high); IEHP comparison 25-40 to 38-62.
 
-| Scenario | Movers | Extra pts per accepting PC record |
-|---|---|---|
-| Guide 10% | 132,198 | 32-53 |
-| Guide 14.0% | 185,078 | 45-74 |
-| Guide 18% | 237,957 | 58-95 |
-| IEHP comparison, low / mid / high | 100,000 / 132,000 / 155,000 | 25-40 / 32-53 / 38-62 |
-
-Guide 18% puts about 1.5x the patients on each accepting record as the IEHP high figure (95 vs 62 at 40% acceptance, 58 vs 38 at 65%). Treat guide 14% and 18% as stress cases, not forecasts. Figures lead with guide scenarios and still show the IEHP set.
-
-**Effect.** At IEHP's mid figure, movers are 1.33x existing FFS (FFS 2.33x). All-plan adds 28% at IEHP's rate, 14% at half, 57% at double. All-plan FFS multiples are 2.2x to 3.5x on the published base. DHCS's statewide figure is 3.85x [VERIFIED: S01].
+**Effect.** At the guide middle (119,600), movers are 1.21x existing FFS (FFS 2.21x); at IEHP's board mid figure (132,000), 1.33x (FFS 2.33x). All-plan adds 28% at IEHP's rate, 14% at half, 57% at double. All-plan FFS multiples are 2.2x to 3.5x on the published base. DHCS's statewide figure is 3.85x [VERIFIED: S01].
 
 **Existing FFS and vintage.**
 - 2026-09 is 99,206, against 111,790 in August and a Jun-Aug mean of 112,539. September is 11.8% below the mean. October (66,869) is 40.6% below.
@@ -77,7 +65,7 @@ Guide 18% puts about 1.5x the patients on each accepting record as the IEHP high
 - **Older vintages could not be compared.** Only the 2026-10-07 snapshot was obtained, and the Internet Archive was offline on 2026-11-02.
 - Eligibles in the two counties fell 8.0% from 2025-09 (1,974,108, final) to 2026-09 (1,817,228). Managed care fell 7.7%; mature FFS was flat (113,401 vs about 112,500). Use date-stamped denominators.
 
-**Age.** No age restriction. Applying statewide shares only (251,000 of 1.9 million under 21; 28.8% age 50+ of the expansion group) gives roughly 13,000 to 20,500 under 21 and 29,000 to 45,000 aged 50+ for the IEHP comparison range [ESTIMATE].
+**Age.** No age restriction. Applying statewide shares only (251,000 of 1.9 million under 21; 28.8% age 50+ of the expansion group) gives roughly 13,000 to 20,500 under 21 and 29,000 to 45,000 aged 50+ for the IEHP comparison range (100,000 to 155,000), which covers the guide's 110,000 to 130,000 [ESTIMATE].
 
 **Limits.** IEHP's figure may or may not include QNC. Other plans' rates and Kaiser/SCAN exposure are unknown. The IEHP county split (about 50/50 by membership) is uniform. The lag base is borrowed. Sources: `policy_verification.md` (S22, S35, S31, S32, S01), B table 2, C fact sheet. [COMPUTED: s04_scenarios.py]
 
@@ -204,7 +192,7 @@ Sources: E, A, ACS 2020-2024, Census 2020 relationship and tract populations. [C
 ## 5. Preliminary "general FFS supply shortfall" ranking and stability
 
 **Components** (percentile shortfall, higher = worse), n = 130:
-- PC, mental-health, specialist and dental catchments from the RUCA-variable catchment. Demand = existing FFS plus 10% of managed care, uniform within county.
+- PC, mental-health, specialist and dental catchments from the RUCA-variable catchment. Demand = existing FFS plus 9.05% of managed care (guide middle, 119,600 of 1,321,983), uniform within county.
 - An access-need component: chronic need, no vehicle and poverty. LEP excluded.
 
 **Weights.**
@@ -221,7 +209,7 @@ Sources: E, A, ACS 2020-2024, Census 2020 relationship and tract populations. [C
 **Effect.**
 - Equal vs evidence weights rho 0.99 (top-decile overlap 85%); equal vs PCA 0.99 (85%); evidence vs PCA 0.97.
 - The guide's raw ratio rank agrees with the composite at rho 0.40 and shares only 15% of the top decile.
-- 16 ZCTAs reach a tier. Tier 1-2 hold 71,874 eligibles (4.0% of ranked); with Tier 3, 138,422 (7.7%).
+- 15 ZCTAs reach a tier. Tier 1-2 hold 71,874 eligibles (4.0% of ranked); with Tier 3, 134,513 (7.5%). With the 2026-11-03 demand update, 92356 dropped out of Tier 3.
 
 | ZCTA | County | Eligibles | Rank 5th-95th pct | Top-decile freq: weights / weights+demand (min) | Guide raw rank | Tier |
 |---|---|---|---|---|---|---|
@@ -235,11 +223,10 @@ Sources: E, A, ACS 2020-2024, Census 2020 relationship and tract populations. [C
 | 92536 | Riverside | 1,194 | 2-23 | 75 / 75 | 28 | 2 |
 | 92570 | Riverside | 34,325 | 6-21 | 68 / 68 | 46 | 2 |
 | 92567 | Riverside | 5,002 | 9-20 | 68 / 68 | 5 | 2 |
-| 92363 | San Bernardino | 2,690 | 3-30 | 56 / 27 | 82 | 3 |
-| 92371 | San Bernardino | 8,097 | 7-34 | 52 / 44 | 35 | 3 |
+| 92363 | San Bernardino | 2,690 | 3-30 | 56 / 26 | 82 | 3 |
+| 92371 | San Bernardino | 8,097 | 7-34 | 52 / 45 | 35 | 3 |
 | 92240 | Riverside | 24,138 | 6-30 | 49 / 49 | 1 | 3 |
-| 92225 | Riverside | 7,125 | 4-32 | 47 / 42 | 80 | 3 |
-| 92356 | San Bernardino | 3,909 | 3-40 | 45 / 21 | 39 | 3 |
+| 92225 | Riverside | 7,125 | 4-31 | 48 / 41 | 80 | 3 |
 | 92311 | San Bernardino | 20,589 | 7-27 | 31 / 25 | 81 | 3 |
 
 Tier 1 = top decile in at least 80% of draws; Tier 2 = 50-79%; Tier 3 = 20-49%. For 20 of 130 ZCTAs the 5th-95th percentile rank range exceeds 50 places, so quote tiers or ranges, never single ranks. Nearly all Tier 1-3 ZCTAs are small desert, mountain or foothill ZCTAs (RUCA 2-10; RUCA is commuting-based and rates the Coachella-valley ones 2-3). Larger exceptions are 92570 and 92240. By exposure (shortfall x eligibles) the top ZCTAs are different and larger (92345, 92570, 92530, 92553, 92392; intensity-exposure rho 0.31); both lists are in `s06_gap_ranking_zcta.csv`.
@@ -248,11 +235,11 @@ Tier 1 = top decile in at least 80% of draws; Tier 2 = 50-79%; Tier 3 = 20-49%. 
 
 | Dirichlet alpha | Realised CV of ZCTA share | ZCTA mean rho | ZCTA 5th pct | 4-digit prefix | ZIP3 | Baseline top decile retained |
 |---|---|---|---|---|---|---|
-| 10,000 | 0.61 | 0.999 | 0.999 | 0.999 | 0.985 | 93% |
-| 1,000 | 1.64 | 0.997 | 0.995 | 0.993 | 0.978 | 90% |
-| 300 | 2.23 | 0.992 | 0.987 | 0.984 | 0.975 | 87% |
-| 100 | 2.97 | 0.982 | 0.968 | 0.971 | 0.961 | 83% |
-| 30 | 4.64 | 0.955 | 0.930 | 0.936 | 0.909 | 79% |
+| 10,000 | 0.61 | 0.999 | 0.999 | 0.999 | 0.989 | 93% |
+| 1,000 | 1.64 | 0.997 | 0.995 | 0.993 | 0.981 | 90% |
+| 300 | 2.23 | 0.992 | 0.988 | 0.984 | 0.977 | 87% |
+| 100 | 2.97 | 0.983 | 0.971 | 0.972 | 0.962 | 84% |
+| 30 | 4.64 | 0.958 | 0.935 | 0.940 | 0.916 | 79% |
 
 Coherent random fields (10 and 25 km) at CV up to 1.1: mean rho 0.93 to 0.99, top decile retained 80% to 90%. That is a statement about status-blind randomness only. What does move the ranking is the weights (mean rho 0.95 over the sweep, 5th percentile 0.86) and the supply definition (top-decile overlap between definitions a, b, c, e: 69% to 85%; rho 0.97 to 0.996).
 
@@ -521,7 +508,7 @@ The guide's route (sum A over every ZCTA touching either county) gives 1,871,886
 
 ## What cannot be determined from public data
 
-- Where transitioning members live (by design); county counts; IEHP's 100,000 vs 132,000 figure and whether it includes QNC; Molina and Kaiser mover counts [UNVERIFIED].
+- Where transitioning members live (by design); county counts; how IEHP's 119,600 estimate was built and whether it includes QNC; Molina and Kaiser mover counts [UNVERIFIED].
 - Who accepts new FFS patients. E has no claims, there is no audit of FFS lists, and the self-reported flag covers 4.4% of rows. Effective capacity, dormancy by area, panel headroom and waits are unobserved.
 - Groups A, B and C. They need IEHP's NPI-level directory, which was not downloaded.
 - Travel time, transit and language concordance (straight-line proxy only).

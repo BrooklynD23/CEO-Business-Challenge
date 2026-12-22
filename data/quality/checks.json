@@ -30,7 +30,7 @@
       "zips_without_zcta": 757,
       "members_without_zcta_statewide_2026_09": 15394,
       "zips_without_zcta_ie_hint": 21,
-      "members_without_zcta_ie_hint_2026_09": 7620,
+      "members_without_zcta_ie_hint_2026_09": 7687,
       "zips_without_zcta_no_county_hint": 736,
       "members_without_zcta_no_county_hint_2026_09": 3860,
       "invalid_or_outofstate_zip_dot_members_2026_09": 162125,
@@ -438,13 +438,13 @@
   },
   "scenarios": {
     "guide_check": {
-      "guide_text": "about 190,000 at about 14% (1 in 7)",
-      "at_14_0_pct": 185078,
-      "at_1_in_7": 188855,
-      "guide_190k_implies_share": 0.1437234820720085,
-      "diff_190k_vs_14pct": 4922,
-      "diff_190k_vs_1_in_7": 1145,
-      "rounding_note": "190,000 implies 14.37%; 14.0% gives 185,078 (about 185,000); exactly 1/7 gives 188,855 (about 189,000). The guide overstates its own 'about 14%' row by 1,100-5,000 members."
+      "guide_text": "Approx 8% about 110,000; Approx 9% about 119,600 (IEHP); Approx 10% about 130,000 (guide updated 2026-11-01)",
+      "implied_shares": {
+        "Guide low ~8% (110,000)": 0.08320833172589966,
+        "Guide mid ~9% (IEHP 119,600)": 0.09047014976743271,
+        "Guide high ~10% (130,000)": 0.09833711931242686
+      },
+      "rounding_note": "Shares of 1,321,983 are 8.32%, 9.05% and 9.83%; the guide's 'approx' labels round these."
     },
     "iehp_B_members": 1340442.0,
     "vintage": {
@@ -613,17 +613,17 @@
         "n": 130,
         "I": 0.0509,
         "E_I": -0.0078,
-        "z_sim": 1.4375,
-        "p_sim": 0.084,
+        "z_sim": 1.181,
+        "p_sim": 0.104,
         "n_filled_with_median": 0,
-        "p_adj_BH": 0.084
+        "p_adj_BH": 0.104
       },
       {
         "variable": "PCP catchment g30",
         "n": 130,
         "I": 0.8312,
         "E_I": -0.0078,
-        "z_sim": 13.6917,
+        "z_sim": 13.3134,
         "p_sim": 0.001,
         "n_filled_with_median": 0,
         "p_adj_BH": 0.0012
@@ -633,7 +633,7 @@
         "n": 130,
         "I": 0.799,
         "E_I": -0.0078,
-        "z_sim": 13.3177,
+        "z_sim": 13.4713,
         "p_sim": 0.001,
         "n_filled_with_median": 0,
         "p_adj_BH": 0.0012
@@ -643,7 +643,7 @@
         "n": 130,
         "I": 0.3778,
         "E_I": -0.0078,
-        "z_sim": 6.5057,
+        "z_sim": 6.3857,
         "p_sim": 0.001,
         "n_filled_with_median": 0,
         "p_adj_BH": 0.0012
@@ -653,7 +653,7 @@
         "n": 130,
         "I": 0.3198,
         "E_I": -0.0078,
-        "z_sim": 5.3915,
+        "z_sim": 5.6393,
         "p_sim": 0.001,
         "n_filled_with_median": 0,
         "p_adj_BH": 0.0012
@@ -663,7 +663,7 @@
         "n": 130,
         "I": 0.356,
         "E_I": -0.0078,
-        "z_sim": 5.8702,
+        "z_sim": 5.9297,
         "p_sim": 0.001,
         "n_filled_with_median": 0,
         "p_adj_BH": 0.0012
@@ -673,7 +673,7 @@
   "ranking": {
     "n": 130,
     "top_decile_n": 13,
-    "pca_explained_variance": 0.6643414008674313,
+    "pca_explained_variance": 0.6644632752222879,
     "pca_weights": {
       "PCP": 0.239,
       "MH": 0.238,
@@ -688,23 +688,23 @@
       "DENTAL": 0.05,
       "NEED": 0.25
     },
-    "equal_vs_evidence_spearman": 0.9898577462769131,
-    "equal_vs_pca_spearman": 0.9862430423500205,
-    "evidence_vs_pca_spearman": 0.9748337063654726,
+    "equal_vs_evidence_spearman": 0.9901745368322883,
+    "equal_vs_pca_spearman": 0.9865188916106992,
+    "evidence_vs_pca_spearman": 0.974997507815913,
     "top_decile_overlap_equal_evidence": 0.8461538461538461,
     "top_decile_overlap_equal_pca": 0.8461538461538461,
-    "raw_ratio_rank_vs_composite_spearman": 0.39860491286140065,
+    "raw_ratio_rank_vs_composite_spearman": 0.3985584827878211,
     "raw_vs_composite_top_decile_overlap": 0.15384615384615385,
     "tier_counts": {
-      "Not flagged": 114,
+      "Not flagged": 115,
       "Tier 1: top decile in >=80% of draws": 6,
-      "Tier 3: top decile in 20-49% (possible)": 6,
+      "Tier 3: top decile in 20-49% (possible)": 5,
       "Tier 2: top decile in 50-79%": 4
     },
-    "sweep_mean_corr_with_equal": 0.9512115791460434,
+    "sweep_mean_corr_with_equal": 0.9511621857412973,
     "ranks_with_median_rank_range_gt_50": 20,
-    "exposure_vs_intensity_spearman": 0.30615171164128313,
-    "baseline_demand": "existing FFS + 10% of managed-care members, uniform share within county (IEHP-consistent), Dirichlet perturbation around eligible-proportional shares"
+    "exposure_vs_intensity_spearman": 0.3066760983546524,
+    "baseline_demand": "existing FFS + 9.05% of managed-care members (guide middle, IEHP 119,600), uniform share within county, Dirichlet perturbation around eligible-proportional shares"
   },
   "quality": {
     "ie_filter": {

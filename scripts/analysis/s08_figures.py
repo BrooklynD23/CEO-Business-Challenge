@@ -212,7 +212,7 @@ ax.set_title("Figure 10. 'FFS-enrolled' is nearly the whole physician workforce:
 
 # ---- F11 all-plan movers
 ap = pd.read_csv(TAB / "s04_all_plan_mover_scenarios.csv")
-fig, ax = plt.subplots(figsize=(9.6, 4.8)); names = [k for k in SCEN_GUIDE if k != "Guide mid 1-in-7"] + list(SCEN_IEHP.keys())
+fig, ax = plt.subplots(figsize=(9.6, 4.8)); names = list(SCEN_GUIDE) + list(SCEN_IEHP.keys())
 for i, nme in enumerate(names):
     r = ap[ap.scenario == nme]
     base_m = r.iloc[0].iucw if False else r.iehp_movers.iloc[0]

@@ -3,7 +3,7 @@ Each step is re-runnable and idempotent. Raw files are never modified.  Total ru
 import subprocess, sys, time
 from pathlib import Path
 HERE = Path(__file__).resolve().parent
-STEPS = ["s01_base_table", "s02_supply", "s02b_supply_diagnostics", "s03_access", "s04_scenarios", "s05a_covariates", "s05b_correlations", "s06_ranking", "s08_figures", "s07_quality"]
+STEPS = ["s01_base_table", "s02_supply", "s02b_supply_diagnostics", "s03_access", "s04_scenarios", "s05a_covariates", "s05b_correlations", "s06_ranking", "s08_figures", "s09_dashboard", "s07_quality"]
 if "--skip-figures" in sys.argv: STEPS.remove("s08_figures")
 for st in STEPS:
     t = time.time(); print(f"== {st}", flush=True)

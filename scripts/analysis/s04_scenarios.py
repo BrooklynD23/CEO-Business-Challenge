@@ -1,8 +1,8 @@
 """Step 4: scenarios - movers, FFS growth, all-plan demand, extra patients per FFS provider, required acceptance, Medicaid_Patients flag.
 
 Sensitive-population rule: scenario movers are county/regional totals applied uniformly; nothing here allocates movers below county level.
-Primary scenario set (policy_verification.md section 2): IEHP Governing Board 2026-08-10: Low 100,000, Mid 132,000, High 155,000.
-Comparison set: the guide's illustrative 10% / 14% / 1-in-7 / 18% of 1,321,983 (exceeds IEHP's own statement).
+Primary scenario set: Student Guide updated 2026-11-01: 110,000 / 119,600 (IEHP estimate) / 130,000.
+Comparison set (policy_verification.md section 2): IEHP Governing Board 2026-08-10: 100,000 / 132,000 / 155,000.
 [COMPUTED: scripts/analysis/s04_scenarios.py]
 """
 import sys
@@ -27,13 +27,13 @@ BASE = IEHP_MEDICAL_FACTSHEET
 iehp_b = b[(b.month == "2026-09") & b.county.isin(["Riverside", "San Bernardino"]) & b.plan.str.startswith("Inland Empire Health Plan", na=False)]
 IEHP_B = float(iehp_b.n.sum())
 prim = [(k, v, v / BASE, v / IEHP_B, v / IEHP_ALL_PROGRAMS) for k, v in SCEN_IEHP.items()]
-guide = [(k, round(BASE * s), s, round(BASE * s) / IEHP_B, round(BASE * s) / IEHP_ALL_PROGRAMS) for k, s in SCEN_GUIDE.items()]
-sc = pd.DataFrame([("guide_primary (owner decision 2026-11-02)", *r) for r in guide] + [("iehp_comparison (IEHP board 2026-08-10)", *r) for r in prim],
+guide = [(k, v, v / BASE, v / IEHP_B, v / IEHP_ALL_PROGRAMS) for k, v in SCEN_GUIDE.items()]
+sc = pd.DataFrame([("guide_primary (student guide 2026-11-01)", *r) for r in guide] + [("iehp_comparison (IEHP board 2026-08-10)", *r) for r in prim],
                   columns=["set", "scenario", "movers", "share_of_1321983_factsheet_medical", "share_of_B_iehp_members_2026_09", "share_of_all_programs_1394246"])
 guide_check = dict(
-    guide_text="about 190,000 at about 14% (1 in 7)", at_14_0_pct=round(BASE * 0.14), at_1_in_7=round(BASE / 7), guide_190k_implies_share=190_000 / BASE,
-    diff_190k_vs_14pct=190_000 - round(BASE * 0.14), diff_190k_vs_1_in_7=190_000 - round(BASE / 7),
-    rounding_note="190,000 implies 14.37%; 14.0% gives 185,078 (about 185,000); exactly 1/7 gives 188,855 (about 189,000). The guide overstates its own 'about 14%' row by 1,100-5,000 members.")
+    guide_text="Approx 8% about 110,000; Approx 9% about 119,600 (IEHP); Approx 10% about 130,000 (guide updated 2026-11-01)",
+    implied_shares={k: v / BASE for k, v in SCEN_GUIDE.items()},
+    rounding_note="Shares of 1,321,983 are 8.32%, 9.05% and 9.83%; the guide's 'approx' labels round these.")
 # county split of IEHP members (uniform-share assumption, county level only)
 iehp_cty = iehp_b.groupby("county").n.sum()
 sc["riverside_if_split_by_iehp_members"] = sc.movers * iehp_cty["Riverside"] / IEHP_B
@@ -70,7 +70,7 @@ prof.to_csv(TAB / "s04_statewide_ffs_recency_profile.csv")
 
 # FFS growth in each scenario (two counties). FFS base 1: as published; base 2: lag-adjusted estimate.
 rows = []
-for name, M in [(k, round(BASE * s)) for k, s in SCEN_GUIDE.items()] + list(SCEN_IEHP.items()):
+for name, M in list(SCEN_GUIDE.items()) + list(SCEN_IEHP.items()):
     for lab, base_ffs in [("as published 2026-09 (prelim.)", ffs_sep), ("lag-adjusted (mean 2026-06..08) [ESTIMATE]", mature)]:
         rows.append(dict(scenario=name, movers=M, existing_ffs_base=lab, existing_ffs=base_ffs, movers_per_existing_ffs=M / base_ffs, ffs_population_multiple=(base_ffs + M) / base_ffs,
                          set="guide_primary" if name in SCEN_GUIDE else "iehp_comparison"))
@@ -103,7 +103,7 @@ for sh in (0.05, 0.07):
     impl[f"iehp_mover_share_{int(sh*100)}pct"] = (1 - sh) / 0.90 / (sh / 0.10)     # non-IEHP rate / IEHP rate, per member, statewide
 mults = [0.5, 1.0, 1.5, 2.0]
 rows = []
-for name, M in [(k, round(BASE * s)) for k, s in SCEN_GUIDE.items()] + list(SCEN_IEHP.items()):
+for name, M in list(SCEN_GUIDE.items()) + list(SCEN_IEHP.items()):
     r = M / BASE
     for m in mults:
         non = non_iehp_exposed * r * m
@@ -124,7 +124,7 @@ DEFN = {"a": "broad", "b": "deduped", "c": "strict", "d": "billable at site", "e
 N = {(g, d): float(ie[f"w_{g}__{d}"].sum()) for g in GROUPS for d in DEFN}
 DORM = [0.0, 0.20, 0.344, 0.45]     # 0.344 = 45,000 / (45,000+86,000) statewide plan-serving enrolled providers [ESTIMATE: S35 arithmetic; different population]
 rows = []
-scen_all = [(k, round(BASE * s)) for k, s in SCEN_GUIDE.items()] + list(SCEN_IEHP.items())
+scen_all = list(SCEN_GUIDE.items()) + list(SCEN_IEHP.items())
 for (g, d), n in N.items():
     for name, M in scen_all:
         for dorm in DORM:
